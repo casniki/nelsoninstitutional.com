@@ -1,0 +1,293 @@
+"""Build the static site (index.html and reports/*.html) for nelsoninstitutional.com.
+
+Edit the REPORTS list below (links, descriptions, screenshots) and run:  python build.py
+GitHub Pages serves the generated HTML directly; commit the output.
+"""
+from html import escape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+SITE = "https://nelsoninstitutional.com"
+EMAIL = "ken@nelsoninstitutional.com"
+YEAR = 2026
+DISCLAIMER = ("Independent tools developed by W. Kenneth Nelson, MD, MS. Not affiliated with, endorsed by, or a product of Loma Linda "
+              "University, NCES, the U.S. Department of Education or any other government agency. Data: public U.S. government sources.")
+
+REPORTS = [
+    {
+        "slug": "stress-test",
+        "eyebrow": "Market position",
+        "title": "Institutional Stress Test",
+        "tagline": "Four market-position signals for every U.S. college, measured against its national sector.",
+        "body": [
+            "New students, retention, market price and external support, each tracked over ten years. Every indicator is compared with all "
+            "institutions in the same sector nationally; a stress score counts how many fall in the bottom 20% (Alert) or bottom 10% (Warning).",
+            "Pick an institution to see its score, the data year behind each indicator, a peer heatmap for its comparison group, and the "
+            "financial context: discount rate, tuition dependency, margins, reserves and the federal composite score.",
+        ],
+        "chips": ["5,406 institutions", "Fall 2014–2024", "NCES IPEDS · FSA · BLS"],
+        "url": "https://app.powerbi.com/view?r=eyJrIjoiNGUwZDNiYmMtMDg2NC00NTg5LWI1MDktZDI4ZjA0NGY5ZDliIiwidCI6ImYwNjdhMGY4LWIyNzQtNGE5Ni1hMTcwLTJlY2JhNmIxYmI1YSIsImMiOjZ9",
+        "shot": ("stress-overview.jpg", "Institutional Stress Test overview for an example university: stress score 0 of 8, Stable, with four indicator tiles."),
+        "shot2": ("stress-marketprice.jpg", "Market Price page: market price index against the national Alert and Warning lines, with discount rate and tuition dependency."),
+        "pages": ["Overview: stress score and the four indicators", "New Students, Retention, Market Price, External Support",
+                  "Peer Heatmap for the comparison group", "Methodology, and Coverage of who is scored"],
+        "sources": ["NCES IPEDS Complete Data Files (Fall Enrollment, Admissions, Institutional Characteristics, Student Financial Aid, Finance)",
+                    "U.S. Department of Education, FSA Financial Responsibility Composite Scores", "BLS Consumer Price Index (CPI-U)"],
+        "callout": "Stress signals only: not a measure of closure risk and not a prediction. Method adapted from Zemsky, Shaman and "
+                   "Baldridge, The College Stress Test (Johns Hopkins University Press, 2020).",
+    },
+    {
+        "slug": "ipeds-data-feedback",
+        "eyebrow": "Peer comparison",
+        "title": "IPEDS Data Feedback, peer comparison",
+        "tagline": "The measures in the NCES Data Feedback Report, for any institution, against the peers you choose.",
+        "body": [
+            "Enrollment, completions, student aid and net price, retention and graduation, finance and staffing, each shown as your "
+            "institution against the median of a comparison group: the same 2025 Carnegie classification and control by default, or peers you pick.",
+            "A scorecard puts 23 headline measures in one table with the difference from the median and your percentile, and the Finance "
+            "Ratios page traces revenue, expense and instruction ratios from fiscal 2017 to 2024.",
+        ],
+        "chips": ["Every IPEDS institution", "Collection years 2021–2024", "Finance ratios FY2017–2024"],
+        "url": "https://app.powerbi.com/view?r=eyJrIjoiNDdlMzdmNjktYzY4Mi00M2FlLWE2M2MtOGZkMWY2OTc1NGI5IiwidCI6ImYwNjdhMGY4LWIyNzQtNGE5Ni1hMTcwLTJlY2JhNmIxYmI1YSIsImMiOjZ9",
+        "shot": ("dfr-scorecard.jpg", "IPEDS Data Feedback scorecard for an example university against 88 Carnegie peers."),
+        "shot2": ("dfr-finance.jpg", "Finance Ratios page: eight ratio trends, fiscal years 2017 to 2024, with a by-year table."),
+        "pages": ["Scorecard of 23 headline measures", "Enrollment, Completions, Aid & Price, Outcomes",
+                  "Finance and Finance Ratios", "Staff & Salaries"],
+        "sources": ["NCES IPEDS Complete Data Files, including the derived variables behind the Data Feedback Report",
+                    "2025 Carnegie Classifications (default comparison groups)"],
+        "callout": None,
+    },
+    {
+        "slug": "program-earnings",
+        "eyebrow": "Program accountability",
+        "title": "Program Earnings Accountability (PPD:2026)",
+        "tagline": "How each program at a college fares on the new federal earnings test.",
+        "body": [
+            "Built from the Department of Education's 2026 Program Performance Data, it shows which programs pass, are at risk or fail the "
+            "earnings test in the STATS and Earnings Accountability final rule, with each program's benchmark, debt and enrollment trends.",
+            "Compare against Carnegie peers or institutions you pick, see national and state context, and drill into any program for "
+            "six-digit CIP earnings, loan outcomes and published program length.",
+        ],
+        "chips": ["Every program in PPD:2026", "ED release of January 2026", "Earnings in 2024 dollars"],
+        "url": "https://app.powerbi.com/view?r=eyJrIjoiNjY4M2IzYWQtMTcwYi00NWYwLWJlNDctMjNjN2Y0MDczNjVmIiwidCI6ImYwNjdhMGY4LWIyNzQtNGE5Ni1hMTcwLTJlY2JhNmIxYmI1YSIsImMiOjZ9",
+        "shot": ("ppd-overview.jpg", "Program Earnings overview for an example university: programs tested, passing, at risk and failing."),
+        "shot2": ("ppd-benchmark.jpg", "Earnings vs Benchmark page: each tested program's median earnings against its benchmark."),
+        "pages": ["Institution Overview and Earnings Test Results", "Earnings vs Benchmark and Peer Comparison",
+                  "Enrollment and Aid Trends, Debt and Earnings", "National and State Context, Benchmarks, Program Drillthrough"],
+        "sources": ["U.S. Department of Education, 2026 Program Performance Data (PPD:2026) and Variable Codebook",
+                    "STATS and Earnings Accountability final rule, 91 FR 40136 (July 1, 2026)"],
+        "callout": "These are the Department's informational data for rulemaking, not the final data it will use to apply the rule.",
+    },
+]
+
+
+def head(title, desc, path, depth):
+    up = "../" * depth
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(title)}</title>
+<meta name="description" content="{escape(desc)}">
+<link rel="canonical" href="{SITE}/{path}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{escape(title)}">
+<meta property="og:description" content="{escape(desc)}">
+<meta property="og:url" content="{SITE}/{path}">
+<meta property="og:image" content="{SITE}/assets/img/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="{up}assets/img/favicon-32.png">
+<link rel="apple-touch-icon" href="{up}assets/img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{up}assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{up}index.html" aria-label="Nelson Institutional Analytics, home">
+      <img src="{up}assets/img/nia-mark.png" alt="" width="40" height="40">
+      <span><span class="brand-name">Nelson</span><span class="brand-sub">Institutional Analytics</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="{up}index.html#dashboards">Dashboards</a>
+      <a href="{up}index.html#approach">Approach</a>
+      <a href="{up}index.html#about">About</a>
+      <a href="{up}index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+"""
+
+
+def foot(depth):
+    up = "../" * depth
+    return f"""<footer class="site-footer">
+  <div class="wrap">
+    <img src="{up}assets/img/nia-lockup.png" alt="Nelson Institutional Analytics" width="170">
+    <div>
+      <p>{escape(DISCLAIMER)}</p>
+      <p>&copy; {YEAR} W. Kenneth Nelson. Contact: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
+"""
+
+
+def ext(url, label, cls="btn btn-primary"):
+    return (f'<a class="{cls}" href="{escape(url)}" target="_blank" rel="noopener">{escape(label)} '
+            f'<span aria-hidden="true">&#8599;</span><span class="skip-text" style="position:absolute;left:-9999px">(opens in a new tab)</span></a>')
+
+
+def index():
+    cards = []
+    for r in REPORTS:
+        body = "".join(f"<p>{escape(p)}</p>" for p in r["body"])
+        chips = "".join(f"<li>{escape(c)}</li>" for c in r["chips"])
+        cards.append(f"""
+    <article class="report" id="{r['slug']}">
+      <div class="shot"><img src="assets/img/{r['shot'][0]}" alt="{escape(r['shot'][1])}" loading="lazy" width="1600" height="863"></div>
+      <div class="report-body">
+        <p class="eyebrow">{escape(r['eyebrow'])}</p>
+        <h3>{escape(r['title'])}</h3>
+        <p class="tagline">{escape(r['tagline'])}</p>
+        {body}
+        <ul class="chips" aria-label="Coverage">{chips}</ul>
+        <div class="btns">
+          {ext(r['url'], 'Open the dashboard')}
+          <a class="btn btn-ghost" href="reports/{r['slug']}.html">Details and embedded view</a>
+        </div>
+      </div>
+    </article>""")
+    html = head("Nelson Institutional Analytics | Free higher-education dashboards",
+                "Free, public dashboards that put any U.S. college or university in context: market stress, peer comparison and program earnings, "
+                "built from federal data.", "", 0)
+    html += f"""<main id="main">
+<section class="hero">
+  <div class="wrap">
+    <h1>Put any college in context, with public data</h1>
+    <p class="lead">Free dashboards built from federal higher-education data. Pick an institution and see how it compares with its
+    peers and its sector: market position, the measures in the IPEDS Data Feedback Report, and how its programs fare on the new
+    federal earnings test.</p>
+    <div class="btns">
+      <a class="btn btn-primary" href="#dashboards">See the dashboards</a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<section id="dashboards">
+  <div class="wrap">
+    <h2>Dashboards</h2>
+    <p class="section-lead">Each dashboard covers every institution in its source data and opens in your browser; no account or download
+    needed. Screenshots show an example public university.</p>
+    <div class="reports">{''.join(cards)}
+    </div>
+  </div>
+</section>
+
+<section id="approach">
+  <div class="wrap">
+    <h2>Approach</h2>
+    <p class="section-lead">The same principles run through all three dashboards.</p>
+    <div class="features">
+      <div class="feature"><h3>Public, citable sources</h3><p>NCES IPEDS, U.S. Department of Education and BLS files, with the data
+      year shown next to every figure and a methodology page in each dashboard.</p></div>
+      <div class="feature"><h3>Fair comparisons</h3><p>Peers default to the same 2025 Carnegie classification and control. You can pick
+      your own peer group, and national benchmarks are kept separate from the peer group.</p></div>
+      <div class="feature"><h3>Updated as data are released</h3><p>The dashboards are rebuilt from the source files each year as NCES and
+      the Department of Education publish new releases.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About</h2>
+      <p>Nelson Institutional Analytics is the work of W. Kenneth Nelson, MD, MS. The dashboards here are free to use and share. They
+      are built to help administrators, boards and analysts ask better questions about enrollment, finances and program outcomes.</p>
+      <p>The dashboards are independent. They are not affiliated with or endorsed by any university or government agency, and they
+      describe patterns in public data rather than making predictions about any institution.</p>
+    </div>
+    <div class="contact-card" id="contact">
+      <h2 style="font-size:24px">Contact</h2>
+      <p>Questions, corrections or ideas for a new dashboard:</p>
+      <p><a class="mail" href="mailto:{EMAIL}">{EMAIL}</a></p>
+    </div>
+  </div>
+</section>
+</main>
+"""
+    html += foot(0)
+    (ROOT / "index.html").write_text(html, encoding="utf-8")
+
+
+def detail(r):
+    body = "".join(f"<p>{escape(p)}</p>" for p in r["body"])
+    pages = "".join(f"<li>{escape(p)}</li>" for p in r["pages"])
+    src = "".join(f"<li>{escape(p)}</li>" for p in r["sources"])
+    chips = "".join(f"<li>{escape(c)}</li>" for c in r["chips"])
+    callout = f'<p class="callout">{escape(r["callout"])}</p>' if r["callout"] else ""
+    html = head(f"{r['title']} | Nelson Institutional Analytics", r["tagline"], f"reports/{r['slug']}.html", 1)
+    html += f"""<main id="main">
+<div class="wrap">
+  <p class="crumbs"><a href="../index.html#dashboards">&larr; All dashboards</a></p>
+  <div class="detail-head">
+    <p class="eyebrow">{escape(r['eyebrow'])}</p>
+    <h1>{escape(r['title'])}</h1>
+    <p class="tagline" style="font-size:20px;color:var(--muted);margin:0 0 14px">{escape(r['tagline'])}</p>
+    <ul class="chips" aria-label="Coverage">{chips}</ul>
+  </div>
+  <div class="embed">
+    <iframe title="{escape(r['title'])} dashboard" src="{escape(r['url'])}" loading="lazy" allowfullscreen></iframe>
+  </div>
+  <p class="embed-note">Use the dashboard here, or {ext(r['url'], 'open it full screen', 'inline')}. Pick an institution in the
+  left panel to begin.</p>
+  <div class="detail-info">
+    <div class="side">
+      <h2>What it shows</h2>
+      {body}
+      {callout}
+    </div>
+    <div class="side">
+      <h2>Pages</h2>
+      <ul>{pages}</ul>
+      <h2>Sources</h2>
+      <ul>{src}</ul>
+      {ext(r['url'], 'Open the dashboard')}
+    </div>
+  </div>
+  <div class="gallery">
+    <figure><img src="../assets/img/{r['shot'][0]}" alt="{escape(r['shot'][1])}" loading="lazy" width="1600" height="863">
+      <figcaption>{escape(r['shot'][1])}</figcaption></figure>
+    <figure><img src="../assets/img/{r['shot2'][0]}" alt="{escape(r['shot2'][1])}" loading="lazy" width="1600" height="863">
+      <figcaption>{escape(r['shot2'][1])}</figcaption></figure>
+  </div>
+</div>
+</main>
+"""
+    html += foot(1)
+    (ROOT / "reports" / f"{r['slug']}.html").write_text(html, encoding="utf-8")
+
+
+def sitemap():
+    urls = [f"{SITE}/"] + [f"{SITE}/reports/{r['slug']}.html" for r in REPORTS]
+    xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    xml += "".join(f"  <url><loc>{u}</loc></url>\n" for u in urls) + "</urlset>\n"
+    (ROOT / "sitemap.xml").write_text(xml, encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    (ROOT / "reports").mkdir(exist_ok=True)
+    index()
+    for r in REPORTS:
+        detail(r)
+    sitemap()
+    print("built index.html,", len(REPORTS), "report pages, sitemap.xml, robots.txt")

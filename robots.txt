@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://nelsoninstitutional.com/sitemap.xml
