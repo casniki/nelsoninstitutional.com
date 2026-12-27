@@ -10,8 +10,8 @@ ROOT = Path(__file__).resolve().parent
 SITE = "https://nelsoninstitutional.com"
 EMAIL = "ken@nelsoninstitutional.com"
 YEAR = 2026
-DISCLAIMER = ("Independent tools developed by W. Kenneth Nelson, MD, MS. Not affiliated with, endorsed by, or a product of Loma Linda "
-              "University, WICHE, NCES, the U.S. Department of Education or any other government agency. Data: public U.S. government "
+DISCLAIMER = ("Independent tools developed by W. Kenneth Nelson, MD, MS. Not affiliated with, endorsed by, or a product of a "
+              "university, WICHE, NCES, the U.S. Department of Education, or any other government agency. Data: public U.S. government "
               "sources and WICHE.")
 
 # cache-busting tag for the stylesheet: changes whenever site.css changes, so browsers fetch the new file at once
