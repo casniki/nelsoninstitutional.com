@@ -48,12 +48,13 @@ REPORTS = [
         ],
         "chips": ["Every IPEDS institution", "Collection years 2021–2024", "Finance ratios FY2017–2024"],
         "url": "https://app.powerbi.com/view?r=eyJrIjoiZjQ3NDE4ZGEtMjE4Yy00NTNhLTg0ODYtZTA2YmMzODQ4YTliIiwidCI6IjAwNjU0MWU1LTM4OTctNDcxZC1hZGNhLTg1Nzg4NzM5ODVjNyJ9",
+        "start": ("dfr-start.jpg", "Start Here page: pick an institution and collection year; the header shows its approximated CFI and any Heightened Cash Monitoring status, and buttons open every page."),
         "shot": ("dfr-scorecard.jpg", "IPEDS Data Feedback scorecard for an example university against 88 Carnegie peers."),
         "shot2": ("dfr-finance.jpg", "Finance Ratios page: eight ratio trends, fiscal years 2017 to 2024, with a by-year table."),
         "shot3": ("dfr-health.jpg", "Financial Health page: an example public university's primary reserve ratio against its Carnegie peers, "
                   "with approximated CFI ratios by fiscal year and counts of institutions whose operating gap is covered by reserves."),
         "pages": ["Scorecard of 23 headline measures", "Enrollment, Completions, Aid & Price, Outcomes",
-                  "Finance and Finance Ratios", "Financial Health ratios and FSA/HCM status", "Staff & Salaries", "Methodology"],
+                  "Finance and Finance Ratios", "Financial Health ratios and FSA/HCM status", "Staff & Salaries", "Methodology, and Variables (the IPEDS form lines behind each ratio)"],
         "sources": ["NCES IPEDS Complete Data Files, including the derived variables behind the Data Feedback Report",
                     "2025 Carnegie Classifications (default comparison groups)"],
         "callout": None,
@@ -71,6 +72,7 @@ REPORTS = [
         ],
         "chips": ["Every program in PPD:2026", "ED release of January 2026", "Earnings in 2024 dollars"],
         "url": "https://app.powerbi.com/view?r=eyJrIjoiY2M4Y2QyOGYtMzkyMS00NGExLWIwOGEtMGY0NTZhZTcxMjQzIiwidCI6IjAwNjU0MWU1LTM4OTctNDcxZC1hZGNhLTg1Nzg4NzM5ODVjNyJ9",
+        "start": ("ppd-start.jpg", "Start Here page: pick an institution and filters, then open the overview, test results or any other page."),
         "shot": ("ppd-overview.jpg", "Program Earnings overview for an example university: programs tested, passing, at risk and failing."),
         "shot2": ("ppd-benchmark.jpg", "Earnings vs Benchmark page: each tested program's median earnings against its benchmark."),
         "pages": ["Institution Overview and Earnings Test Results", "Earnings vs Benchmark and Peer Comparison",
@@ -92,7 +94,8 @@ REPORTS = [
         ],
         "chips": ["Every IPEDS institution", "Awards 2014-15 to 2024-25", "Projections to 2035"],
         "url": "https://app.powerbi.com/view?r=eyJrIjoiZjE2ZWViMzUtNDJlYy00NGM4LWJjOGUtYmRkNDU2MDZmZGUzIiwidCI6IjAwNjU0MWU1LTM4OTctNDcxZC1hZGNhLTg1Nzg4NzM5ODVjNyJ9",
-        "shot": ("pm-portfolio.jpg", "Portfolio overview for an example university: awards, programs, share of awards in above-average-demand programs, awards by field and a ten-year index."),
+        "start": ("pm-start.jpg", "Start Here page: pick an institution; the header shows its awards and five-year change, and buttons open the portfolio questions and every page."),
+        "shot": ("pm-portfolio.jpg", "Portfolio overview for an example university: four question tiles (supply, market position, job demand, opportunity), awards by field and a ten-year index."),
         "shot2": ("pm-growth.jpg", "Program Growth page: each program's five-year change against the national change, with a program table."),
         "pages": ["Portfolio overview", "Program Growth and Market Share", "Job Demand for linked occupations",
                   "Opportunity Scan, Program Detail, Methodology and Coverage"],
@@ -114,7 +117,8 @@ REPORTS = [
         ],
         "chips": ["5,356 institutions with residence data", "WICHE 11th edition", "Projections to 2041"],
         "url": "https://app.powerbi.com/view?r=eyJrIjoiZTZlZGQ4ZmUtZmQ4Ni00ZjRlLWFkM2UtNzkwYmMzNWY5YzJhIiwidCI6IjAwNjU0MWU1LTM4OTctNDcxZC1hZGNhLTg1Nzg4NzM5ODVjNyJ9",
-        "shot": ("mo-overview.jpg", "Enrollment Market Outlook overview for an example university: exposure for 2028, 2033 and 2041 with tier, top source states and the adult-learner view."),
+        "start": ("mo-start.jpg", "Start Here page: pick an institution; the header shows its ten-year demographic exposure and tier, and buttons open the four questions and every page."),
+        "shot": ("mo-overview.jpg", "Enrollment Market Outlook overview for an example university: four question tiles (where students come from, how the pool changes, demographic exposure and tier, peers and nation), top source states and the adult-learner view."),
         "shot2": ("mo-pool.jpg", "Pool Projections page: projected high-school graduates in the top source states and the nation, 2023 = 100."),
         "pages": ["Overview: demographic exposure and tier", "Source States and Pool Projections", "Peer Comparison and Trend",
                   "Methodology"],
@@ -136,7 +140,8 @@ REPORTS = [
         ],
         "chips": ["Every IPEDS institution", "Staff 2012-2024", "Salaries through 2024-25"],
         "url": "https://app.powerbi.com/view?r=eyJrIjoiNDcxOWU0YTUtMGI1OS00OTJjLWE5ZTAtZmNmZGRkZjNmZDc2IiwidCI6IjAwNjU0MWU1LTM4OTctNDcxZC1hZGNhLTg1Nzg4NzM5ODVjNyJ9",
-        "shot": ("fs-overview.jpg", "Faculty and Staff overview for an example university: students per instructional staff, management-to-instructional ratio, tenure-track share and professor salary."),
+        "start": ("fs-start.jpg", "Start Here page: pick an institution; the header shows students per instructor and professor salary, and buttons open the four questions and every page."),
+        "shot": ("fs-overview.jpg", "Faculty and Staff overview for an example university: four question tiles (students per instructional staff, management per instructional staff, tenure-track share, professor salary), each against the peer median."),
         "shot2": ("fs-growth.jpg", "Staffing Growth page: instructional and management headcount indexed to 2014, against the peer and national sector medians."),
         "pages": ["Overview", "Staffing Mix and Staffing Growth", "Salaries by Rank", "Peer Comparison and Methodology"],
         "sources": ["NCES IPEDS Human Resources (employees by assigned position; instructional staff salaries)",
@@ -161,14 +166,15 @@ REPORTS = [
         ],
         "chips": ["5,406 institutions", "Fall 2014–2024", "NCES IPEDS · FSA · BLS"],
         "url": "https://app.powerbi.com/view?r=eyJrIjoiZDg4N2M2YTctZjFiZS00NTIxLTk5ZmQtOWFkZjEyNmZiMjU5IiwidCI6IjAwNjU0MWU1LTM4OTctNDcxZC1hZGNhLTg1Nzg4NzM5ODVjNyJ9",
-        "shot": ("stress-overview.jpg", "Institutional Stress Test overview for an example university: stress score 0 of 8, Stable, with four indicator tiles."),
+        "start": ("stress-start.jpg", "Start Here page: pick an institution; the header shows its stress tier and score, and buttons open the four questions and every page."),
+        "shot": ("stress-overview.jpg", "Institutional Stress Test overview for an example university: stress score 0 of 8, Stable, with a question tile for each of the four indicators."),
         "shot2": ("stress-marketprice.jpg", "Market Price page: market price index against the national Alert and Warning lines, with discount rate and tuition dependency."),
         "shot3": ("stress-svs.jpg", "Stress vs Strength page: an example public university's stress score against its approximated CFI, "
                   "among its Carnegie peers and the national sector, with quadrant counts and its five-year path. Ringed points mark private "
                   "institutions whose operating gap is covered by reserves or investment return."),
         "pages": ["Overview: stress score and the four indicators", "New Students, Retention, Market Price, External Support",
                   "Peer Heatmap for the comparison group", "Stress vs Strength: stress score against approximated CFI",
-                  "Methodology, and Coverage of who is scored"],
+                  "Methodology, Limitations and Sources, and Coverage of who is scored"],
         "sources": ["NCES IPEDS Complete Data Files (Fall Enrollment, Admissions, Institutional Characteristics, Student Financial Aid, Finance)",
                     "U.S. Department of Education, FSA Financial Responsibility Composite Scores", "BLS Consumer Price Index (CPI-U)"],
         "callout": "Stress signals only: not a measure of closure risk and not a prediction. Method adapted from Zemsky, Shaman and "
@@ -245,9 +251,9 @@ def index():
     for r in REPORTS:
         body = "".join(f"<p>{escape(p)}</p>" for p in r["body"])
         chips = "".join(f"<li>{escape(c)}</li>" for c in r["chips"])
-        # every screenshot the report has (2 or 3), stacked to fill the image panel beside the text
+        # Start Here plus the first two page screenshots, stacked to fill the image panel beside the text (phones show the first)
         shots = "".join(f'<img src="assets/img/{r[k][0]}" alt="{escape(r[k][1])}" loading="lazy" width="1600" height="863">'
-                        for k in ("shot", "shot2", "shot3") if r.get(k))
+                        for k in ("start", "shot", "shot2") if r.get(k))
         cards.append(f"""
     <article class="report" id="{r['slug']}">
       <div class="shot">{shots}</div>
@@ -336,6 +342,9 @@ def detail(r):
     src = "".join(f"<li>{escape(p)}</li>" for p in r["sources"])
     chips = "".join(f"<li>{escape(c)}</li>" for c in r["chips"])
     callout = f'<p class="callout">{escape(r["callout"])}</p>' if r["callout"] else ""
+    s0 = r.get("start")   # Start Here screenshot, full width at the top of the gallery
+    shot0 = (f'\n    <figure class="wide"><img src="../assets/img/{s0[0]}" alt="{escape(s0[1])}" loading="lazy" width="1600" height="863">\n'
+             f'      <figcaption>{escape(s0[1])}</figcaption></figure>') if s0 else ""
     s3 = r.get("shot3")   # optional third screenshot, full width under the first two
     shot3 = (f'\n    <figure class="wide"><img src="../assets/img/{s3[0]}" alt="{escape(s3[1])}" loading="lazy" width="1600" height="863">\n'
              f'      <figcaption>{escape(s3[1])}</figcaption></figure>') if s3 else ""
@@ -368,7 +377,7 @@ def detail(r):
       {ext(r['url'], 'Open the dashboard')}
     </div>
   </div>
-  <div class="gallery">
+  <div class="gallery">{shot0}
     <figure><img src="../assets/img/{r['shot'][0]}" alt="{escape(r['shot'][1])}" loading="lazy" width="1600" height="863">
       <figcaption>{escape(r['shot'][1])}</figcaption></figure>
     <figure><img src="../assets/img/{r['shot2'][0]}" alt="{escape(r['shot2'][1])}" loading="lazy" width="1600" height="863">
