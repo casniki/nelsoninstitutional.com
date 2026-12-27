@@ -355,6 +355,15 @@ def index():
   </div>
 </section>
 
+<section id="who">
+  <div class="wrap">
+    <h2>Who they're for</h2>
+    <p class="who-text">Presidents, provosts and trustees who want to see their institution next to the ones they actually compete with.
+    Institutional research offices that need a peer comparison today, not next quarter. Accreditation liaisons preparing a self-study.
+    Anyone, including students, journalists and policy staff, who wants to see how a college compares.</p>
+  </div>
+</section>
+
 <section id="dashboards">
   <div class="wrap">
     <h2>Dashboards</h2>

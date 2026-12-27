@@ -188,3 +188,7 @@ p, li, a, h1, h2, h3 { overflow-wrap: break-word; }
 
 /* closing band sits flush on the footer, divided by a hairline */
 main:has(> .cta-band:last-child) + .site-footer { margin-top: 0; border-top: 1px solid rgba(255, 255, 255, .12); }
+
+/* Who they're for: one short paragraph between How it works and Dashboards */
+#who { padding-bottom: 8px; }
+.who-text { font-size: 19px; color: var(--muted); max-width: 70ch; margin: 0; }
