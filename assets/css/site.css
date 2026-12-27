@@ -69,7 +69,7 @@ h2 { font-family: var(--serif); font-size: clamp(28px, 3.4vw, 36px); color: var(
 .report .btns { margin-top: auto; }
 
 /* features */
-.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; }   /* four cards, 2x2 */
 .feature { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
 .feature h3 { font-size: 18px; margin: 0 0 6px; color: var(--navy); }
 .feature p { margin: 0; color: var(--muted); font-size: 16px; }

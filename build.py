@@ -14,6 +14,10 @@ DISCLAIMER = ("Independent tools developed by W. Kenneth Nelson, MD, MS. Not aff
               "University, WICHE, NCES, the U.S. Department of Education or any other government agency. Data: public U.S. government "
               "sources and WICHE.")
 
+# cache-busting tag for the stylesheet: changes whenever site.css changes, so browsers fetch the new file at once
+import hashlib as _hashlib
+CSS_VER = _hashlib.sha1((Path(__file__).resolve().parent / "assets" / "css" / "site.css").read_bytes()).hexdigest()[:8]
+
 REPORTS = [
     {
         "slug": "ipeds-data-feedback",
@@ -28,6 +32,19 @@ REPORTS = [
             "A Financial Health page approximates the Composite Financial Index and its four ratios from IPEDS finance data (CIC/KPMG "
             "method, seventh-edition constants), alongside the federal composite score and Heightened Cash Monitoring status. These are "
             "approximations: audited financial statements are the source of record.",
+        ],
+        # detail page only (kept off the homepage card so the card stays short)
+        "detail_body": [
+            "The CFI follows the method in Strategic Financial Analysis for Higher Education (Tahey, Salluzzo, Prager, Mezzina and Cowen, "
+            "7th edition): primary reserve, viability, return on net assets and net operating revenues, converted to strength factors and "
+            "weighted 35/35/20/10 on a scale of -4 to 10, with 3.0 as the Handbook's threshold for financial health. The ratios are built "
+            "from IPEDS Finance, the same public-data approach the Council of Independent Colleges has used in its Financial Indicators "
+            "Tool since 2007. Because IPEDS doesn't separate the endowment spending distribution from other investment return, a separate "
+            "operating-margin measure credits a normalized 4.5 percent payout and flags private institutions with a CFI of 3.0 or higher "
+            "whose operations have run a deficit in the latest year and at least one of the two before. Public institutions are shown but "
+            "not flagged: their margins and endowments, often held by a system or foundation, aren't comparable in IPEDS. Audited financial "
+            "statements remain the source of record; the dashboard's Methodology page gives the formulas, page citations and a validation "
+            "against CIC's published medians.",
         ],
         "chips": ["Every IPEDS institution", "Collection years 2021–2024", "Finance ratios FY2017–2024"],
         "url": "https://app.powerbi.com/view?r=eyJrIjoiNDdlMzdmNjktYzY4Mi00M2FlLWE2M2MtOGZkMWY2OTc1NGI5IiwidCI6ImYwNjdhMGY4LWIyNzQtNGE5Ni1hMTcwLTJlY2JhNmIxYmI1YSIsImMiOjZ9",
@@ -137,16 +154,18 @@ REPORTS = [
             "institutions in the same sector nationally; a stress score counts how many fall in the bottom 20% (Alert) or bottom 10% (Warning).",
             "Pick an institution to see its score, the data year behind each indicator, a peer heatmap for its comparison group, and the "
             "financial context: discount rate, tuition dependency, margins, reserves and the federal composite score.",
-            "A Stress vs Strength page plots market stress against an approximated Composite Financial Index (CFI) from the IPEDS Data "
-            "Feedback report: two separate measures, never blended into one score. It also traces your five-year path and marks institutions "
-            "whose operating gap is being covered by reserves or investment return.",
+            "A Stress vs Strength page plots market stress against an approximated Composite Financial Index (CFI) from this site's IPEDS "
+            "Data Feedback dashboard: two separate measures, never blended into one score. It also traces your five-year path and marks "
+            "private institutions whose operating gap is being covered by reserves or investment return. The CFI is the same Handbook-method "
+            "approximation used there; see that page for how it's built and its limits.",
         ],
         "chips": ["5,406 institutions", "Fall 2014–2024", "NCES IPEDS · FSA · BLS"],
         "url": "https://app.powerbi.com/view?r=eyJrIjoiNGUwZDNiYmMtMDg2NC00NTg5LWI1MDktZDI4ZjA0NGY5ZDliIiwidCI6ImYwNjdhMGY4LWIyNzQtNGE5Ni1hMTcwLTJlY2JhNmIxYmI1YSIsImMiOjZ9",
         "shot": ("stress-overview.jpg", "Institutional Stress Test overview for an example university: stress score 0 of 8, Stable, with four indicator tiles."),
         "shot2": ("stress-marketprice.jpg", "Market Price page: market price index against the national Alert and Warning lines, with discount rate and tuition dependency."),
         "shot3": ("stress-svs.jpg", "Stress vs Strength page: an example public university's stress score against its approximated CFI, "
-                  "among its Carnegie peers and the national sector, with quadrant counts and its five-year path."),
+                  "among its Carnegie peers and the national sector, with quadrant counts and its five-year path. Ringed points mark private "
+                  "institutions whose operating gap is covered by reserves or investment return."),
         "pages": ["Overview: stress score and the four indicators", "New Students, Retention, Market Price, External Support",
                   "Peer Heatmap for the comparison group", "Stress vs Strength: stress score against approximated CFI",
                   "Methodology, and Coverage of who is scored"],
@@ -179,7 +198,7 @@ def head(title, desc, path, depth):
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="{up}assets/css/site.css">
+<link rel="stylesheet" href="{up}assets/css/site.css?v={CSS_VER}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -282,6 +301,9 @@ def index():
       your own peer group, and national benchmarks are kept separate from the peer group.</p></div>
       <div class="feature"><h3>Updated as data are released</h3><p>The dashboards are rebuilt from the source files as NCES, the
       Department of Education, BLS and WICHE publish new releases.</p></div>
+      <div class="feature"><h3>Published methods</h3><p>The Stress Test follows Zemsky, Shaman and Baldridge, The College Stress Test
+      (2020); the financial ratios follow the KPMG/Prager Handbook, 7th edition. Constants and page citations are on each dashboard's
+      Methodology page, with a validation of the financial index against CIC's published medians.</p></div>
     </div>
   </div>
 </section>
@@ -309,7 +331,7 @@ def index():
 
 
 def detail(r):
-    body = "".join(f"<p>{escape(p)}</p>" for p in r["body"])
+    body = "".join(f"<p>{escape(p)}</p>" for p in r["body"] + r.get("detail_body", []))
     pages = "".join(f"<li>{escape(p)}</li>" for p in r["pages"])
     src = "".join(f"<li>{escape(p)}</li>" for p in r["sources"])
     chips = "".join(f"<li>{escape(c)}</li>" for c in r["chips"])
