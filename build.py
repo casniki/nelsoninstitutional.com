@@ -11,7 +11,8 @@ SITE = "https://nelsoninstitutional.com"
 EMAIL = "ken@nelsoninstitutional.com"
 YEAR = 2026
 DISCLAIMER = ("Independent tools developed by W. Kenneth Nelson, MD, MS. Not affiliated with, endorsed by, or a product of Loma Linda "
-              "University, NCES, the U.S. Department of Education or any other government agency. Data: public U.S. government sources.")
+              "University, WICHE, NCES, the U.S. Department of Education or any other government agency. Data: public U.S. government "
+              "sources and WICHE.")
 
 REPORTS = [
     {
@@ -77,6 +78,71 @@ REPORTS = [
         "sources": ["U.S. Department of Education, 2026 Program Performance Data (PPD:2026) and Variable Codebook",
                     "STATS and Earnings Accountability final rule, 91 FR 40136 (July 1, 2026)"],
         "callout": "These are the Department's informational data for rulemaking, not the final data it will use to apply the rule.",
+    },
+    {
+        "slug": "program-market",
+        "eyebrow": "Academic programs",
+        "title": "Program Portfolio and Market Demand",
+        "tagline": "Which programs are growing, what share of the market a college holds, and where the jobs are.",
+        "body": [
+            "Every program (4-digit CIP code and award level) at every institution, 2014-15 to 2024-25: growth against the same program in "
+            "its state and nationally, its share of each market, and the other institutions in the state that confer it.",
+            "Each program links to the occupations it prepares for, with projected employment change, annual openings and wages nationally "
+            "(BLS) or for the institution's state, and an opportunity scan of programs peers offer that the institution does not.",
+        ],
+        "chips": ["Every IPEDS institution", "Awards 2014-15 to 2024-25", "Projections to 2035"],
+        "url": "https://app.powerbi.com/view?r=eyJrIjoiZDNjNDYyZjUtZDljNS00NTc0LWExODMtNDQwYTYwYjNkNjg3IiwidCI6ImYwNjdhMGY4LWIyNzQtNGE5Ni1hMTcwLTJlY2JhNmIxYmI1YSIsImMiOjZ9",
+        "shot": ("pm-portfolio.jpg", "Portfolio overview for an example university: awards, programs, share of awards in above-average-demand programs, awards by field and a ten-year index."),
+        "shot2": ("pm-growth.jpg", "Program Growth page: each program's five-year change against the national change, with a program table."),
+        "pages": ["Portfolio overview", "Program Growth and Market Share", "Job Demand for linked occupations",
+                  "Opportunity Scan, Program Detail, Methodology and Coverage"],
+        "sources": ["NCES IPEDS Completions and programs offered; CIP 2010-to-2020 and CIP-to-SOC crosswalks",
+                    "BLS Employment Projections and Occupational Employment and Wage Statistics", "Projections Central state projections",
+                    "U.S. Department of Education Program Performance Data (earnings link)"],
+        "callout": "Occupation links are approximate and projections are forecasts: a starting point for program review, not a recommendation.",
+    },
+    {
+        "slug": "market-outlook",
+        "eyebrow": "Enrollment outlook",
+        "title": "Enrollment Market Outlook",
+        "tagline": "Where a college's first-year students come from, and how fast those states' high-school graduating classes will shrink.",
+        "body": [
+            "State-by-state residence of each institution's first-time undergraduates (IPEDS, even years since 2014) is weighted against "
+            "WICHE's projections of high-school graduates to 2041, giving one demographic exposure figure for 2028, 2033 and 2041.",
+            "Compare it with the peer median and the nation, see the contribution of every source state, track how the source mix has "
+            "shifted, and, for institutions with few first-year students, an adult-learner view of the 25-to-44 population.",
+        ],
+        "chips": ["5,356 institutions with residence data", "WICHE 11th edition", "Projections to 2041"],
+        "url": "https://app.powerbi.com/view?r=eyJrIjoiOTM1YWZlZDAtMzczMi00ZWRiLWJmYWEtMTFiNjUwOWZjZDQ4IiwidCI6ImYwNjdhMGY4LWIyNzQtNGE5Ni1hMTcwLTJlY2JhNmIxYmI1YSIsImMiOjZ9",
+        "shot": ("mo-overview.jpg", "Enrollment Market Outlook overview for an example university: exposure for 2028, 2033 and 2041 with tier, top source states and the adult-learner view."),
+        "shot2": ("mo-pool.jpg", "Pool Projections page: projected high-school graduates in the top source states and the nation, 2023 = 100."),
+        "pages": ["Overview: demographic exposure and tier", "Source States and Pool Projections", "Peer Comparison and Trend",
+                  "Methodology"],
+        "sources": ["WICHE, Knocking at the College Door, 11th edition (December 2024)",
+                    "NCES IPEDS Fall Enrollment, residence of first-time undergraduates", "U.S. Census Bureau population estimates (adult view)"],
+        "callout": "A projection of the high-school graduate pool, not an enrollment forecast.",
+    },
+    {
+        "slug": "faculty-staff",
+        "eyebrow": "Staffing and salaries",
+        "title": "Faculty and Staff Benchmarks",
+        "tagline": "Staffing structure, ten-year staffing growth and faculty salaries by rank, against peers.",
+        "body": [
+            "Full-time staff in four groups (instructional; research and public service; student-facing support; management and "
+            "administrative support), with other operations shown separately, from 2014 to 2024: the mix, the growth of instructional "
+            "versus management and administrative staff, and key ratios against the peer and national sector medians.",
+            "Average salaries by rank, equated to a 9-month contract, in current or real dollars, with the institution's percentile among "
+            "peers and the gap between women's and men's pay at each rank.",
+        ],
+        "chips": ["Every IPEDS institution", "Staff 2012-2024", "Salaries through 2024-25"],
+        "url": "https://app.powerbi.com/view?r=eyJrIjoiMTc1OTI0NzQtOWMxZC00MjM0LWEzMjktYzA3MDY2MzU0Mzk5IiwidCI6ImYwNjdhMGY4LWIyNzQtNGE5Ni1hMTcwLTJlY2JhNmIxYmI1YSIsImMiOjZ9",
+        "shot": ("fs-overview.jpg", "Faculty and Staff overview for an example university: students per instructional staff, management-to-instructional ratio, tenure-track share and professor salary."),
+        "shot2": ("fs-growth.jpg", "Staffing Growth page: instructional and management headcount indexed to 2014, against the peer and national sector medians."),
+        "pages": ["Overview", "Staffing Mix and Staffing Growth", "Salaries by Rank", "Peer Comparison and Methodology"],
+        "sources": ["NCES IPEDS Human Resources (employees by assigned position; instructional staff salaries)",
+                    "NCES IPEDS 12-month and Fall Enrollment", "BLS Consumer Price Index (CPI-U)"],
+        "callout": "Institutions that report medical-school staff are flagged on every page: their staffing mix is not comparable with "
+                   "institutions without one.",
     },
 ]
 
@@ -165,15 +231,15 @@ def index():
       </div>
     </article>""")
     html = head("Nelson Institutional Analytics | Free higher-education dashboards",
-                "Free, public dashboards that put any U.S. college or university in context: market stress, peer comparison and program earnings, "
-                "built from federal data.", "", 0)
+                "Free, public dashboards that put any U.S. college or university in context: market stress, peer comparison, program earnings "
+                "and demand, enrollment outlook, and staffing, built from public data.", "", 0)
     html += f"""<main id="main">
 <section class="hero">
   <div class="wrap">
     <h1>Put any college in context, with public data</h1>
     <p class="lead">Free dashboards built from federal higher-education data. Pick an institution and see how it compares with its
-    peers and its sector: market position, the measures in the IPEDS Data Feedback Report, and how its programs fare on the new
-    federal earnings test.</p>
+    peers and its sector: market position, the IPEDS Data Feedback measures, program earnings and job demand, the outlook for its
+    first-year enrollment market, and its staffing and faculty salaries.</p>
     <div class="btns">
       <a class="btn btn-primary" href="#dashboards">See the dashboards</a>
       <a class="btn btn-ghost" href="#contact">Get in touch</a>
@@ -194,14 +260,14 @@ def index():
 <section id="approach">
   <div class="wrap">
     <h2>Approach</h2>
-    <p class="section-lead">The same principles run through all three dashboards.</p>
+    <p class="section-lead">The same principles run through all six dashboards.</p>
     <div class="features">
-      <div class="feature"><h3>Public, citable sources</h3><p>NCES IPEDS, U.S. Department of Education and BLS files, with the data
-      year shown next to every figure and a methodology page in each dashboard.</p></div>
+      <div class="feature"><h3>Public, citable sources</h3><p>NCES IPEDS, U.S. Department of Education, BLS, Census and WICHE files,
+      with the data year shown next to every figure and a methodology page in each dashboard.</p></div>
       <div class="feature"><h3>Fair comparisons</h3><p>Peers default to the same 2025 Carnegie classification and control. You can pick
       your own peer group, and national benchmarks are kept separate from the peer group.</p></div>
-      <div class="feature"><h3>Updated as data are released</h3><p>The dashboards are rebuilt from the source files each year as NCES and
-      the Department of Education publish new releases.</p></div>
+      <div class="feature"><h3>Updated as data are released</h3><p>The dashboards are rebuilt from the source files as NCES, the
+      Department of Education, BLS and WICHE publish new releases.</p></div>
     </div>
   </div>
 </section>
