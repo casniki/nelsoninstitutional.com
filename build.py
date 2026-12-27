@@ -203,7 +203,7 @@ def head(title, desc, path, depth):
 <link rel="apple-touch-icon" href="{up}assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600;1,8..60,700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{up}assets/css/site.css?v={CSS_VER}">
 </head>
 <body>
@@ -216,8 +216,7 @@ def head(title, desc, path, depth):
     </a>
     <nav class="nav" aria-label="Main">
       <a href="{up}index.html#dashboards">Dashboards</a>
-      <a href="{up}index.html#why">Why</a>
-      <a href="{up}index.html#approach">Approach</a>
+      <a href="{up}index.html#how">How it works</a>
       <a href="{up}index.html#about">About</a>
       <a href="{up}index.html#contact">Contact</a>
     </nav>
@@ -245,6 +244,41 @@ def foot(depth):
 def ext(url, label, cls="btn btn-primary"):
     return (f'<a class="{cls}" href="{escape(url)}" target="_blank" rel="noopener">{escape(label)} '
             f'<span aria-hidden="true">&#8599;</span><span class="skip-text" style="position:absolute;left:-9999px">(opens in a new tab)</span></a>')
+
+
+# "What makes it different": six cards, each with a simple inline line icon (24x24, stroke = currentColor)
+_SVG = ('<svg class="icon" viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" '
+        'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">{}</svg>')
+DIFFERENT = [
+    ('<path d="M12 3 3 7.5 12 12l9-4.5L12 3z"/><path d="m3 12 9 4.5 9-4.5"/><path d="m3 16.5 9 4.5 9-4.5"/>',
+     "Assembly, not access.",
+     "The data is public. The work is turning dozens of files with three accounting forms and mismatched calendars into one view. "
+     "That work is done here, once, for everyone."),
+    ('<circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/>',
+     "Peers you choose.",
+     "Every dashboard defaults to the same Carnegie classification and control, and every one lets you pick your own comparison "
+     "group. The peer choice is the analysis."),
+    ('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/><path d="M8.5 7.5h7M8.5 11h5"/>',
+     "Published methods.",
+     "The stress test follows Zemsky, Shaman and Baldridge; the financial ratios follow the KPMG/Prager Handbook with constants cited "
+     "by page and a validation against CIC's published medians. Nothing proprietary, nothing blended."),
+    ('<path d="M3 3v18h18"/><path d="m6.5 15 4-5 3 3 5-6.5"/><path d="M6.5 18.5h4.5l3-2.5h4.5" stroke-dasharray="2 2.2"/>',
+     "Leading and lagging, side by side.",
+     "Market signals that move first and balance-sheet ratios that move later are shown together and never collapsed into one score."),
+    ('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
+     "Gaps shown, not hidden.",
+     "When a program is suppressed, a cohort is too small or a balance sheet is reported at the system level, the dashboard says so "
+     "rather than guessing."),
+    ('<path d="M20.5 11A8.5 8.5 0 0 0 5.2 6.2L3.5 8"/><path d="M3.5 3.5V8H8"/><path d="M3.5 13a8.5 8.5 0 0 0 15.3 4.8l1.7-1.8"/><path d="M20.5 20.5V16H16"/>',
+     "Refreshed with each release.",
+     "Rebuilt as NCES, the Department of Education, BLS and WICHE publish, with the data year beside every figure."),
+]
+
+
+def icon_cards():
+    return "".join(f'''
+      <div class="feature icon-card">{_SVG.format(svg)}<h3>{escape(title)}</h3><p>{escape(text)}</p></div>'''
+                   for svg, title, text in DIFFERENT)
 
 
 def index():
@@ -276,35 +310,48 @@ def index():
     html += f"""<main id="main">
 <section class="hero">
   <div class="wrap">
-    <h1>Put any college in context, with public data</h1>
-    <p class="lead">Free dashboards built from federal higher-education data. Pick an institution and see how it compares with its
-    peers and its sector: the IPEDS Data Feedback measures, program earnings and job demand, the outlook for its first-year
-    enrollment market, its staffing and faculty salaries, and its market position.</p>
+    <p class="eyebrow hero-eyebrow">IPEDS · ED Program Performance Data · WICHE · BLS · Public data, published methods</p>
+    <h1>Put any college in context, <em>with the data the government already publishes.</em></h1>
+    <p class="lead">Six free dashboards that assemble federal higher-education data for every U.S. institution: peer comparison,
+    program earnings and demand, the enrollment market ahead, staffing and salaries, and market stress beside financial strength.</p>
     <div class="btns">
-      <a class="btn btn-primary" href="#dashboards">See the dashboards</a>
-      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      <a class="btn btn-primary" href="#dashboards">Open the dashboards</a>
+      <a class="btn btn-ghost" href="#how">How it works</a>
+    </div>
+    <ul class="stats" aria-label="At a glance">
+      <li><span class="stat-num">6,470</span><span class="stat-label">Institutions</span></li>
+      <li><span class="stat-num">209,000</span><span class="stat-label">Programs</span></li>
+      <li><span class="stat-num">2014 to 2041</span><span class="stat-label">History to projection</span></li>
+      <li><span class="stat-num">0</span><span class="stat-label">Logins required</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="different">
+  <div class="wrap">
+    <h2>What makes it different</h2>
+    <div class="icon-grid">{icon_cards()}
     </div>
   </div>
 </section>
 
-<section id="why" aria-labelledby="why-title">
+<section id="how" class="band-tint">
   <div class="wrap">
-    <h2 id="why-title" class="sr-only">Why, who and how</h2>
-    <div class="features features-3">
-      <div class="feature"><h3>Why these exist</h3><p>Every year the federal government publishes almost everything a board needs to know
-      about a college: enrollment, completions, finances, staffing, where students come from, and now what graduates earn. Almost none
-      of it gets used, because it arrives as dozens of files that take an analyst weeks to assemble. These dashboards do the assembly
-      once, for every institution, so the comparison is a few clicks instead of a project.</p></div>
-      <div class="feature"><h3>Who they're for</h3><p>Presidents, provosts and trustees who want to see their institution next to the
-      ones they actually compete with. Institutional research offices that need a peer comparison today, not next quarter. Accreditation
-      liaisons preparing a self-study. Anyone, including students, journalists and policy staff, who wants to see how a college
-      compares.</p></div>
-      <div class="feature"><h3>How to use them</h3><p>Open a dashboard, type an institution's name, and the pages fill in. By default
-      you're compared with every institution in the same Carnegie classification and control; pick your own peers in the left panel on
-      any page. Every figure shows its data year, and every dashboard has a Methodology page with sources, formulas and limits. These
-      are instruments for asking better questions, not verdicts: they describe patterns in public data and make no predictions about
-      any institution.</p></div>
-    </div>
+    <h2>From institution name to board slide in three steps</h2>
+    <ol class="steps">
+      <li><span class="step-num" aria-hidden="true">1</span><h3>Pick an institution.</h3><p>Type the name; every page fills in with
+      its data and its default Carnegie peers.</p></li>
+      <li><span class="step-num" aria-hidden="true">2</span><h3>Choose the comparison.</h3><p>Keep the default group, pick your own
+      peers, or compare against the national sector. Set the base year and award level where they apply.</p></li>
+      <li><span class="step-num" aria-hidden="true">3</span><h3>Read, export, cite.</h3><p>Every figure carries its data year; every
+      dashboard has a Methodology page with sources and formulas. Screenshot or export for a cabinet or board.</p></li>
+    </ol>
+    <ul class="stats" aria-label="By the numbers">
+      <li><span class="stat-num">23</span><span class="stat-label">Scorecard measures</span></li>
+      <li><span class="stat-num">4</span><span class="stat-label">Market-stress indicators</span></li>
+      <li><span class="stat-num">3</span><span class="stat-label">Projection horizons</span></li>
+      <li><span class="stat-num">1 click</span><span class="stat-label">To a peer group</span></li>
+    </ul>
   </div>
 </section>
 
@@ -318,28 +365,10 @@ def index():
   </div>
 </section>
 
-<section id="approach">
-  <div class="wrap">
-    <h2>Approach</h2>
-    <p class="section-lead">The same principles run through all six dashboards.</p>
-    <div class="features">
-      <div class="feature"><h3>Public, citable sources</h3><p>NCES IPEDS, U.S. Department of Education, BLS, Census and WICHE files,
-      with the data year shown next to every figure and a methodology page in each dashboard.</p></div>
-      <div class="feature"><h3>Fair comparisons</h3><p>Peers default to the same 2025 Carnegie classification and control. You can pick
-      your own peer group, and national benchmarks are kept separate from the peer group.</p></div>
-      <div class="feature"><h3>Updated as data are released</h3><p>The dashboards are rebuilt from the source files as NCES, the
-      Department of Education, BLS and WICHE publish new releases.</p></div>
-      <div class="feature"><h3>Published methods</h3><p>The Stress Test follows Zemsky, Shaman and Baldridge, The College Stress Test
-      (2020); the financial ratios follow the KPMG/Prager Handbook, 7th edition. Constants and page citations are on each dashboard's
-      Methodology page, with a validation of the financial index against CIC's published medians.</p></div>
-    </div>
-  </div>
-</section>
-
 <section id="about">
   <div class="wrap about">
     <div>
-      <h2>About</h2>
+      <h2>Built by W. Kenneth Nelson, MD, MS</h2>
       <p>Nelson Institutional Analytics is the work of W. Kenneth Nelson, MD, MS. The dashboards here are free to use and share. They
       are built to help administrators, boards and analysts ask better questions about enrollment, finances and program outcomes.</p>
       <p>The dashboards are independent. They are not affiliated with or endorsed by any university or government agency, and they
@@ -350,6 +379,14 @@ def index():
       <p>Questions, corrections or ideas for a new dashboard:</p>
       <p><a class="mail" href="mailto:{EMAIL}">{EMAIL}</a></p>
     </div>
+  </div>
+</section>
+
+<section class="cta-band" aria-labelledby="cta-title">
+  <div class="wrap">
+    <h2 id="cta-title">Ready to see your institution?</h2>
+    <p>Open any dashboard, type the name, and compare. No account, no download.</p>
+    <a class="btn btn-light" href="#dashboards">Open the dashboards</a>
   </div>
 </section>
 </main>
