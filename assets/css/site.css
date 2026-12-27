@@ -96,6 +96,7 @@ h2 { font-family: var(--serif); font-size: clamp(28px, 3.4vw, 36px); color: var(
 .callout { background: var(--note); border-left: 4px solid #d17a00; padding: 14px 18px; border-radius: 6px; margin: 18px 0; font-size: 16px; }
 .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 28px; }
 .gallery figure { margin: 0; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 12px; }
+.gallery figure.wide { grid-column: 1 / -1; }
 .gallery figcaption { font-size: 14px; color: var(--muted); margin-top: 8px; }
 
 /* footer */

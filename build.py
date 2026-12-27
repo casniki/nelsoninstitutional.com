@@ -25,13 +25,19 @@ REPORTS = [
             "institutions in the same sector nationally; a stress score counts how many fall in the bottom 20% (Alert) or bottom 10% (Warning).",
             "Pick an institution to see its score, the data year behind each indicator, a peer heatmap for its comparison group, and the "
             "financial context: discount rate, tuition dependency, margins, reserves and the federal composite score.",
+            "A Stress vs Strength page plots market stress against an approximated Composite Financial Index (CFI) from the IPEDS Data "
+            "Feedback report: two separate measures, never blended into one score. It also traces your five-year path and marks institutions "
+            "whose operating gap is being covered by reserves or investment return.",
         ],
         "chips": ["5,406 institutions", "Fall 2014–2024", "NCES IPEDS · FSA · BLS"],
         "url": "https://app.powerbi.com/view?r=eyJrIjoiNGUwZDNiYmMtMDg2NC00NTg5LWI1MDktZDI4ZjA0NGY5ZDliIiwidCI6ImYwNjdhMGY4LWIyNzQtNGE5Ni1hMTcwLTJlY2JhNmIxYmI1YSIsImMiOjZ9",
         "shot": ("stress-overview.jpg", "Institutional Stress Test overview for an example university: stress score 0 of 8, Stable, with four indicator tiles."),
         "shot2": ("stress-marketprice.jpg", "Market Price page: market price index against the national Alert and Warning lines, with discount rate and tuition dependency."),
+        "shot3": ("stress-svs.jpg", "Stress vs Strength page: an example public university's stress score against its approximated CFI, "
+                  "among its Carnegie peers and the national sector, with quadrant counts and its five-year path."),
         "pages": ["Overview: stress score and the four indicators", "New Students, Retention, Market Price, External Support",
-                  "Peer Heatmap for the comparison group", "Methodology, and Coverage of who is scored"],
+                  "Peer Heatmap for the comparison group", "Stress vs Strength: stress score against approximated CFI",
+                  "Methodology, and Coverage of who is scored"],
         "sources": ["NCES IPEDS Complete Data Files (Fall Enrollment, Admissions, Institutional Characteristics, Student Financial Aid, Finance)",
                     "U.S. Department of Education, FSA Financial Responsibility Composite Scores", "BLS Consumer Price Index (CPI-U)"],
         "callout": "Stress signals only: not a measure of closure risk and not a prediction. Method adapted from Zemsky, Shaman and "
@@ -47,13 +53,16 @@ REPORTS = [
             "institution against the median of a comparison group: the same 2025 Carnegie classification and control by default, or peers you pick.",
             "A scorecard puts 23 headline measures in one table with the difference from the median and your percentile, and the Finance "
             "Ratios page traces revenue, expense and instruction ratios from fiscal 2017 to 2024.",
+            "A Financial Health page approximates the Composite Financial Index and its four ratios from IPEDS finance data (CIC/KPMG "
+            "method, seventh-edition constants), alongside the federal composite score and Heightened Cash Monitoring status. These are "
+            "approximations: audited financial statements are the source of record.",
         ],
         "chips": ["Every IPEDS institution", "Collection years 2021–2024", "Finance ratios FY2017–2024"],
         "url": "https://app.powerbi.com/view?r=eyJrIjoiNDdlMzdmNjktYzY4Mi00M2FlLWE2M2MtOGZkMWY2OTc1NGI5IiwidCI6ImYwNjdhMGY4LWIyNzQtNGE5Ni1hMTcwLTJlY2JhNmIxYmI1YSIsImMiOjZ9",
         "shot": ("dfr-scorecard.jpg", "IPEDS Data Feedback scorecard for an example university against 88 Carnegie peers."),
         "shot2": ("dfr-finance.jpg", "Finance Ratios page: eight ratio trends, fiscal years 2017 to 2024, with a by-year table."),
         "pages": ["Scorecard of 23 headline measures", "Enrollment, Completions, Aid & Price, Outcomes",
-                  "Finance and Finance Ratios", "Staff & Salaries"],
+                  "Finance and Finance Ratios", "Financial Health ratios and FSA/HCM status", "Staff & Salaries", "Methodology"],
         "sources": ["NCES IPEDS Complete Data Files, including the derived variables behind the Data Feedback Report",
                     "2025 Carnegie Classifications (default comparison groups)"],
         "callout": None,
@@ -300,6 +309,9 @@ def detail(r):
     src = "".join(f"<li>{escape(p)}</li>" for p in r["sources"])
     chips = "".join(f"<li>{escape(c)}</li>" for c in r["chips"])
     callout = f'<p class="callout">{escape(r["callout"])}</p>' if r["callout"] else ""
+    s3 = r.get("shot3")   # optional third screenshot, full width under the first two
+    shot3 = (f'\n    <figure class="wide"><img src="../assets/img/{s3[0]}" alt="{escape(s3[1])}" loading="lazy" width="1600" height="863">\n'
+             f'      <figcaption>{escape(s3[1])}</figcaption></figure>') if s3 else ""
     html = head(f"{r['title']} | Nelson Institutional Analytics", r["tagline"], f"reports/{r['slug']}.html", 1)
     html += f"""<main id="main">
 <div class="wrap">
@@ -333,7 +345,7 @@ def detail(r):
     <figure><img src="../assets/img/{r['shot'][0]}" alt="{escape(r['shot'][1])}" loading="lazy" width="1600" height="863">
       <figcaption>{escape(r['shot'][1])}</figcaption></figure>
     <figure><img src="../assets/img/{r['shot2'][0]}" alt="{escape(r['shot2'][1])}" loading="lazy" width="1600" height="863">
-      <figcaption>{escape(r['shot2'][1])}</figcaption></figure>
+      <figcaption>{escape(r['shot2'][1])}</figcaption></figure>{shot3}
   </div>
 </div>
 </main>
