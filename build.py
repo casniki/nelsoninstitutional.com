@@ -203,7 +203,7 @@ def head(title, desc, path, depth):
 <link rel="apple-touch-icon" href="{up}assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{up}assets/css/site.css?v={CSS_VER}">
 </head>
 <body>
@@ -216,6 +216,7 @@ def head(title, desc, path, depth):
     </a>
     <nav class="nav" aria-label="Main">
       <a href="{up}index.html#dashboards">Dashboards</a>
+      <a href="{up}index.html#why">Why</a>
       <a href="{up}index.html#approach">Approach</a>
       <a href="{up}index.html#about">About</a>
       <a href="{up}index.html#contact">Contact</a>
@@ -282,6 +283,27 @@ def index():
     <div class="btns">
       <a class="btn btn-primary" href="#dashboards">See the dashboards</a>
       <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</section>
+
+<section id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <h2 id="why-title" class="sr-only">Why, who and how</h2>
+    <div class="features features-3">
+      <div class="feature"><h3>Why these exist</h3><p>Every year the federal government publishes almost everything a board needs to know
+      about a college: enrollment, completions, finances, staffing, where students come from, and now what graduates earn. Almost none
+      of it gets used, because it arrives as dozens of files that take an analyst weeks to assemble. These dashboards do the assembly
+      once, for every institution, so the comparison is a few clicks instead of a project.</p></div>
+      <div class="feature"><h3>Who they're for</h3><p>Presidents, provosts and trustees who want to see their institution next to the
+      ones they actually compete with. Institutional research offices that need a peer comparison today, not next quarter. Accreditation
+      liaisons preparing a self-study. Anyone, including students, journalists and policy staff, who wants to see how a college
+      compares.</p></div>
+      <div class="feature"><h3>How to use them</h3><p>Open a dashboard, type an institution's name, and the pages fill in. By default
+      you're compared with every institution in the same Carnegie classification and control; pick your own peers in the left panel on
+      any page. Every figure shows its data year, and every dashboard has a Methodology page with sources, formulas and limits. These
+      are instruments for asking better questions, not verdicts: they describe patterns in public data and make no predictions about
+      any institution.</p></div>
     </div>
   </div>
 </section>

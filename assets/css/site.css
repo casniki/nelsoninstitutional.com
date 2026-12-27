@@ -73,6 +73,9 @@ h2 { font-family: var(--serif); font-size: clamp(28px, 3.4vw, 36px); color: var(
 .feature { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
 .feature h3 { font-size: 18px; margin: 0 0 6px; color: var(--navy); }
 .feature p { margin: 0; color: var(--muted); font-size: 16px; }
+.features-3 { grid-template-columns: repeat(3, 1fr); }   /* "why" intro: three cards */
+#why { padding-top: 8px; }   /* no visible heading, so sit close under the hero */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 
 /* about / contact */
 .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 36px; align-items: start; }
