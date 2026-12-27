@@ -61,6 +61,8 @@ REPORTS = [
         "url": "https://app.powerbi.com/view?r=eyJrIjoiNDdlMzdmNjktYzY4Mi00M2FlLWE2M2MtOGZkMWY2OTc1NGI5IiwidCI6ImYwNjdhMGY4LWIyNzQtNGE5Ni1hMTcwLTJlY2JhNmIxYmI1YSIsImMiOjZ9",
         "shot": ("dfr-scorecard.jpg", "IPEDS Data Feedback scorecard for an example university against 88 Carnegie peers."),
         "shot2": ("dfr-finance.jpg", "Finance Ratios page: eight ratio trends, fiscal years 2017 to 2024, with a by-year table."),
+        "shot3": ("dfr-health.jpg", "Financial Health page: an example public university's primary reserve ratio against its Carnegie peers, "
+                  "with approximated CFI ratios by fiscal year and counts of institutions whose operating gap is covered by reserves."),
         "pages": ["Scorecard of 23 headline measures", "Enrollment, Completions, Aid & Price, Outcomes",
                   "Finance and Finance Ratios", "Financial Health ratios and FSA/HCM status", "Staff & Salaries", "Methodology"],
         "sources": ["NCES IPEDS Complete Data Files, including the derived variables behind the Data Feedback Report",
@@ -224,9 +226,12 @@ def index():
     for r in REPORTS:
         body = "".join(f"<p>{escape(p)}</p>" for p in r["body"])
         chips = "".join(f"<li>{escape(c)}</li>" for c in r["chips"])
+        # every screenshot the report has (2 or 3), stacked to fill the image panel beside the text
+        shots = "".join(f'<img src="assets/img/{r[k][0]}" alt="{escape(r[k][1])}" loading="lazy" width="1600" height="863">'
+                        for k in ("shot", "shot2", "shot3") if r.get(k))
         cards.append(f"""
     <article class="report" id="{r['slug']}">
-      <div class="shot"><img src="assets/img/{r['shot'][0]}" alt="{escape(r['shot'][1])}" loading="lazy" width="1600" height="863"></div>
+      <div class="shot">{shots}</div>
       <div class="report-body">
         <p class="eyebrow">{escape(r['eyebrow'])}</p>
         <h3>{escape(r['title'])}</h3>
