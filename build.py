@@ -16,34 +16,6 @@ DISCLAIMER = ("Independent tools developed by W. Kenneth Nelson, MD, MS. Not aff
 
 REPORTS = [
     {
-        "slug": "stress-test",
-        "eyebrow": "Market position",
-        "title": "Institutional Stress Test",
-        "tagline": "Four market-position signals for every U.S. college, measured against its national sector.",
-        "body": [
-            "New students, retention, market price and external support, each tracked over ten years. Every indicator is compared with all "
-            "institutions in the same sector nationally; a stress score counts how many fall in the bottom 20% (Alert) or bottom 10% (Warning).",
-            "Pick an institution to see its score, the data year behind each indicator, a peer heatmap for its comparison group, and the "
-            "financial context: discount rate, tuition dependency, margins, reserves and the federal composite score.",
-            "A Stress vs Strength page plots market stress against an approximated Composite Financial Index (CFI) from the IPEDS Data "
-            "Feedback report: two separate measures, never blended into one score. It also traces your five-year path and marks institutions "
-            "whose operating gap is being covered by reserves or investment return.",
-        ],
-        "chips": ["5,406 institutions", "Fall 2014–2024", "NCES IPEDS · FSA · BLS"],
-        "url": "https://app.powerbi.com/view?r=eyJrIjoiNGUwZDNiYmMtMDg2NC00NTg5LWI1MDktZDI4ZjA0NGY5ZDliIiwidCI6ImYwNjdhMGY4LWIyNzQtNGE5Ni1hMTcwLTJlY2JhNmIxYmI1YSIsImMiOjZ9",
-        "shot": ("stress-overview.jpg", "Institutional Stress Test overview for an example university: stress score 0 of 8, Stable, with four indicator tiles."),
-        "shot2": ("stress-marketprice.jpg", "Market Price page: market price index against the national Alert and Warning lines, with discount rate and tuition dependency."),
-        "shot3": ("stress-svs.jpg", "Stress vs Strength page: an example public university's stress score against its approximated CFI, "
-                  "among its Carnegie peers and the national sector, with quadrant counts and its five-year path."),
-        "pages": ["Overview: stress score and the four indicators", "New Students, Retention, Market Price, External Support",
-                  "Peer Heatmap for the comparison group", "Stress vs Strength: stress score against approximated CFI",
-                  "Methodology, and Coverage of who is scored"],
-        "sources": ["NCES IPEDS Complete Data Files (Fall Enrollment, Admissions, Institutional Characteristics, Student Financial Aid, Finance)",
-                    "U.S. Department of Education, FSA Financial Responsibility Composite Scores", "BLS Consumer Price Index (CPI-U)"],
-        "callout": "Stress signals only: not a measure of closure risk and not a prediction. Method adapted from Zemsky, Shaman and "
-                   "Baldridge, The College Stress Test (Johns Hopkins University Press, 2020).",
-    },
-    {
         "slug": "ipeds-data-feedback",
         "eyebrow": "Peer comparison",
         "title": "IPEDS Data Feedback, peer comparison",
@@ -155,6 +127,34 @@ REPORTS = [
         "callout": "Institutions that report medical-school staff are flagged on every page: their staffing mix is not comparable with "
                    "institutions without one.",
     },
+    {
+        "slug": "stress-test",
+        "eyebrow": "Market position",
+        "title": "Institutional Stress Test",
+        "tagline": "Four market-position signals for every U.S. college, measured against its national sector.",
+        "body": [
+            "New students, retention, market price and external support, each tracked over ten years. Every indicator is compared with all "
+            "institutions in the same sector nationally; a stress score counts how many fall in the bottom 20% (Alert) or bottom 10% (Warning).",
+            "Pick an institution to see its score, the data year behind each indicator, a peer heatmap for its comparison group, and the "
+            "financial context: discount rate, tuition dependency, margins, reserves and the federal composite score.",
+            "A Stress vs Strength page plots market stress against an approximated Composite Financial Index (CFI) from the IPEDS Data "
+            "Feedback report: two separate measures, never blended into one score. It also traces your five-year path and marks institutions "
+            "whose operating gap is being covered by reserves or investment return.",
+        ],
+        "chips": ["5,406 institutions", "Fall 2014–2024", "NCES IPEDS · FSA · BLS"],
+        "url": "https://app.powerbi.com/view?r=eyJrIjoiNGUwZDNiYmMtMDg2NC00NTg5LWI1MDktZDI4ZjA0NGY5ZDliIiwidCI6ImYwNjdhMGY4LWIyNzQtNGE5Ni1hMTcwLTJlY2JhNmIxYmI1YSIsImMiOjZ9",
+        "shot": ("stress-overview.jpg", "Institutional Stress Test overview for an example university: stress score 0 of 8, Stable, with four indicator tiles."),
+        "shot2": ("stress-marketprice.jpg", "Market Price page: market price index against the national Alert and Warning lines, with discount rate and tuition dependency."),
+        "shot3": ("stress-svs.jpg", "Stress vs Strength page: an example public university's stress score against its approximated CFI, "
+                  "among its Carnegie peers and the national sector, with quadrant counts and its five-year path."),
+        "pages": ["Overview: stress score and the four indicators", "New Students, Retention, Market Price, External Support",
+                  "Peer Heatmap for the comparison group", "Stress vs Strength: stress score against approximated CFI",
+                  "Methodology, and Coverage of who is scored"],
+        "sources": ["NCES IPEDS Complete Data Files (Fall Enrollment, Admissions, Institutional Characteristics, Student Financial Aid, Finance)",
+                    "U.S. Department of Education, FSA Financial Responsibility Composite Scores", "BLS Consumer Price Index (CPI-U)"],
+        "callout": "Stress signals only: not a measure of closure risk and not a prediction. Method adapted from Zemsky, Shaman and "
+                   "Baldridge, The College Stress Test (Johns Hopkins University Press, 2020).",
+    },
 ]
 
 
@@ -252,8 +252,8 @@ def index():
   <div class="wrap">
     <h1>Put any college in context, with public data</h1>
     <p class="lead">Free dashboards built from federal higher-education data. Pick an institution and see how it compares with its
-    peers and its sector: market position, the IPEDS Data Feedback measures, program earnings and job demand, the outlook for its
-    first-year enrollment market, and its staffing and faculty salaries.</p>
+    peers and its sector: the IPEDS Data Feedback measures, program earnings and job demand, the outlook for its first-year
+    enrollment market, its staffing and faculty salaries, and its market position.</p>
     <div class="btns">
       <a class="btn btn-primary" href="#dashboards">See the dashboards</a>
       <a class="btn btn-ghost" href="#contact">Get in touch</a>
