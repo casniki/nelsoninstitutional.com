@@ -376,12 +376,23 @@ def index():
 
 <section id="about">
   <div class="wrap about">
-    <div>
-      <h2>Built by W. Kenneth Nelson, MD, MS</h2>
-      <p>Nelson Institutional Analytics is the work of W. Kenneth Nelson, MD, MS. The dashboards here are free to use and share. They
-      are built to help administrators, boards and analysts ask better questions about enrollment, finances and program outcomes.</p>
-      <p>The dashboards are independent. They are not affiliated with or endorsed by any university or government agency, and they
-      describe patterns in public data rather than making predictions about any institution.</p>
+    <div class="bio">
+      <img class="headshot" src="assets/img/ken-nelson.jpg" alt="W. Kenneth Nelson" width="160" height="160" loading="lazy">
+      <div>
+        <h2>Built by W. Kenneth Nelson, MD, MS</h2>
+        <p>Ken Nelson is Director of Institutional Effectiveness at Loma Linda University and has been a faculty member in the School of
+        Allied Health Professions for 19 years. He is the university's Accreditation Liaison Officer to the WASC Senior College and
+        University Commission and its IPEDS keyholder, coordinating reporting across roughly twenty programmatic accreditors. He built
+        WSCUC's original Key Indicators Dashboard, the peer-comparison tool the Commission provides to its member institutions, and is a
+        graduate of WSCUC's Assessment Leadership Academy.</p>
+        <p>He is known in higher education for data visualization and has presented nationally and in Australasia, including workshops
+        for Microsoft Higher Education, on turning institutional data into evidence for accreditation, planning, and governance. Before
+        Loma Linda he spent 25 years as medical director of a health education nonprofit, leading international health education
+        initiatives. He holds a Doctor of Medicine and a Master of Science in Health Professions Education.</p>
+        <p>Nelson Institutional Analytics is an independent project, built on his own time from public data. The dashboards are free to
+        use and share. They are not affiliated with or endorsed by any university or government agency, and they describe patterns in
+        public data rather than making predictions about any institution.</p>
+      </div>
     </div>
     <div class="contact-card" id="contact">
       <h2 style="font-size:24px">Contact</h2>
