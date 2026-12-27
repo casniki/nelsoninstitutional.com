@@ -319,7 +319,7 @@ def index():
       <a class="btn btn-ghost" href="#how">How it works</a>
     </div>
     <ul class="stats" aria-label="At a glance">
-      <li><span class="stat-num">6,470</span><span class="stat-label">Institutions</span></li>
+      <li><span class="stat-num">5,800+</span><span class="stat-label">Institutions</span></li>
       <li><span class="stat-num">209,000</span><span class="stat-label">Programs</span></li>
       <li><span class="stat-num">2014 to 2041</span><span class="stat-label">History to projection</span></li>
       <li><span class="stat-num">0</span><span class="stat-label">Logins required</span></li>
