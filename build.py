@@ -343,8 +343,8 @@ def index():
       its data and its default Carnegie peers.</p></li>
       <li><span class="step-num" aria-hidden="true">2</span><h3>Choose the comparison.</h3><p>Keep the default group, pick your own
       peers, or compare against the national sector. Set the base year and award level where they apply.</p></li>
-      <li><span class="step-num" aria-hidden="true">3</span><h3>Read, export, cite.</h3><p>Every figure carries its data year; every
-      dashboard has a Methodology page with sources and formulas. Screenshot or export for a cabinet or board.</p></li>
+      <li><span class="step-num" aria-hidden="true">3</span><h3>Read, cite, share.</h3><p>Every figure shows its data year, and every
+      dashboard has a Methodology page with sources and formulas. Screenshot or print a page for a cabinet or board, or send the link.</p></li>
     </ol>
     <ul class="stats" aria-label="By the numbers">
       <li><span class="stat-num">23</span><span class="stat-label">Scorecard measures</span></li>
