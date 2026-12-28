@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,600;1,8..60,700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/site.css?v=373be890">
+<link rel="stylesheet" href="assets/css/site.css?v=2a3f8483">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -29,6 +29,7 @@
     </a>
     <nav class="nav" aria-label="Main">
       <a href="index.html#dashboards">Dashboards</a>
+      <a href="index.html#questions">Questions</a>
       <a href="index.html#how">How it works</a>
       <a href="index.html#about">About</a>
       <a href="index.html#contact">Contact</a>
@@ -50,8 +51,54 @@
       <li><span class="stat-num">5,800+</span><span class="stat-label">Institutions</span></li>
       <li><span class="stat-num">209,000</span><span class="stat-label">Programs</span></li>
       <li><span class="stat-num">2014 to 2041</span><span class="stat-label">History to projection</span></li>
-      <li><span class="stat-num">0</span><span class="stat-label">Logins required</span></li>
+      <li><span class="stat-num">50</span><span class="stat-label">states, plus DC</span></li>
     </ul>
+  </div>
+</section>
+
+<section id="questions" aria-labelledby="questions-title">
+  <div class="wrap">
+    <h2 id="questions-title">Questions you can finally answer without a project.</h2>
+    <p class="section-lead">Each dashboard starts from a question a president, provost, trustee or IR director has asked out loud.
+    Each one ends in a chart you can put in front of a board.</p>
+    <ol class="q-grid">
+      <li class="q-card">
+        <span class="q-num" aria-hidden="true">01</span>
+        <h3>Ever wanted to pull up an institution&#x27;s Data Feedback Report and set it beside five schools you chose, instead of the Carnegie group NCES picked for you?</h3>
+        <p>Every DFR measure for every IPEDS institution, plus the financial-health ratios the printed report leaves out, against any peer group you build.</p>
+        <a class="q-tag" href="#dfr">IPEDS Data Feedback, peer comparison <span aria-hidden="true">&#8595;</span></a>
+      </li>
+      <li class="q-card">
+        <span class="q-num" aria-hidden="true">02</span>
+        <h3>Ever wondered which of your programs pass the new federal earnings test, and how your peers fare on the same programs?</h3>
+        <p>Pass, fail or not tested for every 6-digit CIP program in the Department&#x27;s 2026 Program Performance Data, with earnings against the benchmark and debt and enrollment trends.</p>
+        <a class="q-tag" href="#earnings">Program Earnings Accountability <span aria-hidden="true">&#8595;</span></a>
+      </li>
+      <li class="q-card">
+        <span class="q-num" aria-hidden="true">03</span>
+        <h3>Ever needed to know whether a program you&#x27;re thinking of launching is growing anywhere, and whether anyone is hiring its graduates?</h3>
+        <p>Every 4-digit CIP program at every institution since 2014-15, its growth against state and nation, its market share, and the occupations it feeds with BLS projections and wages.</p>
+        <a class="q-tag" href="#program-market">Program Portfolio and Market Demand <span aria-hidden="true">&#8595;</span></a>
+      </li>
+      <li class="q-card">
+        <span class="q-num" aria-hidden="true">04</span>
+        <h3>Ever been asked by a trustee what the demographic cliff means for your campus specifically?</h3>
+        <p>Your actual source states, weighted against WICHE&#x27;s projections of high-school graduates to 2041, in one exposure figure against peers and the nation.</p>
+        <a class="q-tag" href="#outlook">Enrollment Market Outlook <span aria-hidden="true">&#8595;</span></a>
+      </li>
+      <li class="q-card">
+        <span class="q-num" aria-hidden="true">05</span>
+        <h3>Ever had the administrative bloat argument with nothing but anecdotes?</h3>
+        <p>Ten years of instructional versus administrative headcount, students per faculty, tenure-track share and salaries by rank, against anyone you choose.</p>
+        <a class="q-tag" href="#faculty">Faculty and Staff Benchmarks <span aria-hidden="true">&#8595;</span></a>
+      </li>
+      <li class="q-card">
+        <span class="q-num" aria-hidden="true">06</span>
+        <h3>Ever wanted market stress and financial strength on the same chart, instead of in two separate consultant reports?</h3>
+        <p>A Zemsky-method stress score beside a Prager-method CFI, never blended, with the method printed next to the result. Stress signals, not predictions.</p>
+        <a class="q-tag" href="#stress">Institutional Stress Test <span aria-hidden="true">&#8595;</span></a>
+      </li>
+    </ol>
   </div>
 </section>
 
@@ -92,7 +139,7 @@
 <section id="who">
   <div class="wrap">
     <h2>Who they're for</h2>
-    <p class="who-text">Presidents, provosts and trustees who want to see their institution next to the ones they actually compete with.
+    <p class="who-text">Presidents, provosts and trustees who want to see their institution next to the ones they measure themselves against.
     Institutional research offices that need a peer comparison today, not next quarter. Accreditation liaisons preparing a self-study.
     Anyone, including students, journalists and policy staff, who wants to see how a college compares.</p>
   </div>
@@ -104,13 +151,13 @@
     <p class="section-lead">Each dashboard covers every institution in its source data and opens in your browser; no account or download
     needed. Screenshots show an example public university.</p>
     <div class="reports">
-    <article class="report" id="ipeds-data-feedback">
+    <article class="report" id="dfr"><span id="ipeds-data-feedback" class="anchor-alias"></span>
       <div class="shot"><img src="assets/img/dfr-start.jpg" alt="Start Here page: pick an institution and year (2024-25, the 2025 DFR); the header shows its approximated CFI and any Heightened Cash Monitoring status, and buttons open every page." loading="lazy" width="1600" height="863"><img src="assets/img/dfr-scorecard.jpg" alt="IPEDS Data Feedback scorecard for an example university against 88 Carnegie peers." loading="lazy" width="1600" height="863"><img src="assets/img/dfr-finance.jpg" alt="Finance Ratios page: eight ratio trends, fiscal years 2017 to 2024, with a by-year table." loading="lazy" width="1600" height="863"></div>
       <div class="report-body">
         <p class="eyebrow">Peer comparison</p>
         <h3>IPEDS Data Feedback, peer comparison</h3>
         <p class="tagline">The measures in the NCES Data Feedback Report, for any institution, against the peers you choose.</p>
-        <p>Enrollment, completions, student aid and net price, retention and graduation, finance and staffing, each shown as your institution against the median of a comparison group: the same 2025 Carnegie classification and control by default, peers you pick, or the comparison group NCES used for your own Data Feedback Report, to reproduce its medians.</p><p>A scorecard puts 23 headline measures in one table with the difference from the median and your percentile, and the Finance Ratios page traces revenue, expense and instruction ratios from fiscal 2017 to 2024.</p><p>A Financial Health page approximates the Composite Financial Index and its four ratios from IPEDS finance data (CIC/KPMG method, seventh-edition constants), alongside the federal composite score and Heightened Cash Monitoring status. These are approximations: audited financial statements are the source of record.</p>
+        <p>Enrollment, completions, student aid and net price, retention and graduation, finance and staffing, each shown as your institution against the median of a comparison group: the same 2025 Carnegie classification and control by default, peers you pick, or the comparison group NCES used for your own Data Feedback Report, to reproduce its medians.</p><p>A scorecard puts 23 headline measures in one table with the difference from the median and your percentile, and the Finance Ratios page traces revenue, expense and instruction ratios from fiscal 2017 to 2024.</p><p>A Financial Health page approximates the Composite Financial Index and its four ratios from IPEDS finance data (KPMG/Prager method, seventh-edition constants), alongside the federal composite score and Heightened Cash Monitoring status. These are approximations: audited financial statements are the source of record.</p>
         <ul class="chips" aria-label="Coverage"><li>Every IPEDS institution</li><li>2022–2025 DFRs (collections 2021-22 to 2024-25)</li><li>Finance ratios FY2017–2024</li></ul>
         <div class="btns">
           <a class="btn btn-primary" href="https://app.powerbi.com/view?r=eyJrIjoiZjQ3NDE4ZGEtMjE4Yy00NTNhLTg0ODYtZTA2YmMzODQ4YTliIiwidCI6IjAwNjU0MWU1LTM4OTctNDcxZC1hZGNhLTg1Nzg4NzM5ODVjNyJ9" target="_blank" rel="noopener">Open the dashboard <span aria-hidden="true">&#8599;</span><span class="skip-text" style="position:absolute;left:-9999px">(opens in a new tab)</span></a>
@@ -118,7 +165,7 @@
         </div>
       </div>
     </article>
-    <article class="report" id="program-earnings">
+    <article class="report" id="earnings"><span id="program-earnings" class="anchor-alias"></span>
       <div class="shot"><img src="assets/img/ppd-start.jpg" alt="Start Here page: pick an institution and filters, then open the overview, test results or any other page." loading="lazy" width="1600" height="863"><img src="assets/img/ppd-overview.jpg" alt="Program Earnings overview for an example university: programs tested, passing, at risk and failing." loading="lazy" width="1600" height="863"><img src="assets/img/ppd-benchmark.jpg" alt="Earnings vs Benchmark page: each tested program&#x27;s median earnings against its benchmark." loading="lazy" width="1600" height="863"></div>
       <div class="report-body">
         <p class="eyebrow">Program accountability</p>
@@ -146,7 +193,7 @@
         </div>
       </div>
     </article>
-    <article class="report" id="market-outlook">
+    <article class="report" id="outlook"><span id="market-outlook" class="anchor-alias"></span>
       <div class="shot"><img src="assets/img/mo-start.jpg" alt="Start Here page: pick an institution; the header shows its ten-year demographic exposure and tier, and buttons open the four questions and every page." loading="lazy" width="1600" height="863"><img src="assets/img/mo-overview.jpg" alt="Enrollment Market Outlook overview for an example university: four question tiles (where students come from, how the pool changes, demographic exposure and tier, peers and nation), top source states and the adult-learner view." loading="lazy" width="1600" height="863"><img src="assets/img/mo-pool.jpg" alt="Pool Projections page: projected high-school graduates in the top source states and the nation, 2023 = 100." loading="lazy" width="1600" height="863"></div>
       <div class="report-body">
         <p class="eyebrow">Enrollment outlook</p>
@@ -160,7 +207,7 @@
         </div>
       </div>
     </article>
-    <article class="report" id="faculty-staff">
+    <article class="report" id="faculty"><span id="faculty-staff" class="anchor-alias"></span>
       <div class="shot"><img src="assets/img/fs-start.jpg" alt="Start Here page: pick an institution; the header shows students per instructor and professor salary, and buttons open the four questions and every page." loading="lazy" width="1600" height="863"><img src="assets/img/fs-overview.jpg" alt="Faculty and Staff overview for an example university: four question tiles (students per instructional staff, management per instructional staff, tenure-track share, professor salary), each against the peer median." loading="lazy" width="1600" height="863"><img src="assets/img/fs-growth.jpg" alt="Staffing Growth page: instructional and management headcount indexed to 2014, against the peer and national sector medians." loading="lazy" width="1600" height="863"></div>
       <div class="report-body">
         <p class="eyebrow">Staffing and salaries</p>
@@ -174,13 +221,13 @@
         </div>
       </div>
     </article>
-    <article class="report" id="stress-test">
+    <article class="report" id="stress"><span id="stress-test" class="anchor-alias"></span>
       <div class="shot"><img src="assets/img/stress-start.jpg" alt="Start Here page: pick an institution; the header shows its stress tier and score, and buttons open the four questions and every page." loading="lazy" width="1600" height="863"><img src="assets/img/stress-overview.jpg" alt="Institutional Stress Test overview for an example university: stress score 0 of 8, Stable, with a question tile for each of the four indicators." loading="lazy" width="1600" height="863"><img src="assets/img/stress-marketprice.jpg" alt="Market Price page: market price index against the national Alert and Warning lines, with discount rate and tuition dependency." loading="lazy" width="1600" height="863"></div>
       <div class="report-body">
         <p class="eyebrow">Market position</p>
         <h3>Institutional Stress Test</h3>
         <p class="tagline">Four market-position signals for every U.S. college, measured against its national sector.</p>
-        <p>New students, retention, market price and external support, each tracked over ten years. Every indicator is compared with all institutions in the same sector nationally; a stress score counts how many fall in the bottom 20% (Alert) or bottom 10% (Warning).</p><p>Pick an institution to see its score, the data year behind each indicator, a peer heatmap for its comparison group, and the financial context: discount rate, tuition dependency, margins, reserves and the federal composite score.</p><p>A Stress vs Strength page plots market stress against an approximated Composite Financial Index (CFI) from this site&#x27;s IPEDS Data Feedback dashboard: two separate measures, never blended into one score. It also traces your five-year path and marks private institutions whose operating gap is being covered by reserves or investment return. The CFI is the same Handbook-method approximation used there; see that page for how it&#x27;s built and its limits.</p>
+        <p>New students, retention, market price and external support, each tracked over ten years. Every indicator is compared with all institutions in the same sector nationally; a stress score counts how many fall in the bottom 20% (Alert) or bottom 10% (Warning).</p><p>Pick an institution to see its score, the data year behind each indicator, a peer heatmap for its comparison group, and the financial context: discount rate, tuition dependency, margins, reserves and the federal composite score.</p><p>A Stress vs Strength page plots market stress against an approximated Composite Financial Index (CFI) from this site&#x27;s IPEDS Data Feedback dashboard: two separate measures, never blended into one score. It also traces your five-year path and marks private institutions whose operating gap is being covered by reserves or investment return.</p>
         <ul class="chips" aria-label="Coverage"><li>5,406 institutions</li><li>Fall 2014–2024</li><li>NCES IPEDS · FSA · BLS</li></ul>
         <div class="btns">
           <a class="btn btn-primary" href="https://app.powerbi.com/view?r=eyJrIjoiZDg4N2M2YTctZjFiZS00NTIxLTk5ZmQtOWFkZjEyNmZiMjU5IiwidCI6IjAwNjU0MWU1LTM4OTctNDcxZC1hZGNhLTg1Nzg4NzM5ODVjNyJ9" target="_blank" rel="noopener">Open the dashboard <span aria-hidden="true">&#8599;</span><span class="skip-text" style="position:absolute;left:-9999px">(opens in a new tab)</span></a>

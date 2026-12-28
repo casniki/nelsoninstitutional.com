@@ -30,7 +30,7 @@ REPORTS = [
             "pick, or the comparison group NCES used for your own Data Feedback Report, to reproduce its medians.",
             "A scorecard puts 23 headline measures in one table with the difference from the median and your percentile, and the Finance "
             "Ratios page traces revenue, expense and instruction ratios from fiscal 2017 to 2024.",
-            "A Financial Health page approximates the Composite Financial Index and its four ratios from IPEDS finance data (CIC/KPMG "
+            "A Financial Health page approximates the Composite Financial Index and its four ratios from IPEDS finance data (KPMG/Prager "
             "method, seventh-edition constants), alongside the federal composite score and Heightened Cash Monitoring status. These are "
             "approximations: audited financial statements are the source of record.",
         ],
@@ -165,8 +165,7 @@ REPORTS = [
             "financial context: discount rate, tuition dependency, margins, reserves and the federal composite score.",
             "A Stress vs Strength page plots market stress against an approximated Composite Financial Index (CFI) from this site's IPEDS "
             "Data Feedback dashboard: two separate measures, never blended into one score. It also traces your five-year path and marks "
-            "private institutions whose operating gap is being covered by reserves or investment return. The CFI is the same Handbook-method "
-            "approximation used there; see that page for how it's built and its limits.",
+            "private institutions whose operating gap is being covered by reserves or investment return.",
         ],
         "chips": ["5,406 institutions", "Fall 2014–2024", "NCES IPEDS · FSA · BLS"],
         "url": "https://app.powerbi.com/view?r=eyJrIjoiZDg4N2M2YTctZjFiZS00NTIxLTk5ZmQtOWFkZjEyNmZiMjU5IiwidCI6IjAwNjU0MWU1LTM4OTctNDcxZC1hZGNhLTg1Nzg4NzM5ODVjNyJ9",
@@ -220,6 +219,7 @@ def head(title, desc, path, depth):
     </a>
     <nav class="nav" aria-label="Main">
       <a href="{up}index.html#dashboards">Dashboards</a>
+      <a href="{up}index.html#questions">Questions</a>
       <a href="{up}index.html#how">How it works</a>
       <a href="{up}index.html#about">About</a>
       <a href="{up}index.html#contact">Contact</a>
@@ -279,6 +279,43 @@ DIFFERENT = [
 ]
 
 
+# "Questions you can finally answer": six cards, each linking to its dashboard card (anchor ids in ANCHOR)
+ANCHOR = {"ipeds-data-feedback": "dfr", "program-earnings": "earnings", "program-market": "program-market",
+          "market-outlook": "outlook", "faculty-staff": "faculty", "stress-test": "stress"}
+QUESTIONS = [
+    ("Ever wanted to pull up an institution's Data Feedback Report and set it beside five schools you chose, instead of the "
+     "Carnegie group NCES picked for you?",
+     "Every DFR measure for every IPEDS institution, plus the financial-health ratios the printed report leaves out, against any "
+     "peer group you build.", "IPEDS Data Feedback, peer comparison", "dfr"),
+    ("Ever wondered which of your programs pass the new federal earnings test, and how your peers fare on the same programs?",
+     "Pass, fail or not tested for every 6-digit CIP program in the Department's 2026 Program Performance Data, with earnings "
+     "against the benchmark and debt and enrollment trends.", "Program Earnings Accountability", "earnings"),
+    ("Ever needed to know whether a program you're thinking of launching is growing anywhere, and whether anyone is hiring its "
+     "graduates?",
+     "Every 4-digit CIP program at every institution since 2014-15, its growth against state and nation, its market share, and "
+     "the occupations it feeds with BLS projections and wages.", "Program Portfolio and Market Demand", "program-market"),
+    ("Ever been asked by a trustee what the demographic cliff means for your campus specifically?",
+     "Your actual source states, weighted against WICHE's projections of high-school graduates to 2041, in one exposure figure "
+     "against peers and the nation.", "Enrollment Market Outlook", "outlook"),
+    ("Ever had the administrative bloat argument with nothing but anecdotes?",
+     "Ten years of instructional versus administrative headcount, students per faculty, tenure-track share and salaries by rank, "
+     "against anyone you choose.", "Faculty and Staff Benchmarks", "faculty"),
+    ("Ever wanted market stress and financial strength on the same chart, instead of in two separate consultant reports?",
+     "A Zemsky-method stress score beside a Prager-method CFI, never blended, with the method printed next to the result. "
+     "Stress signals, not predictions.", "Institutional Stress Test", "stress"),
+]
+
+
+def question_cards():
+    return "".join(f'''
+      <li class="q-card">
+        <span class="q-num" aria-hidden="true">{i:02d}</span>
+        <h3>{escape(q)}</h3>
+        <p>{escape(a)}</p>
+        <a class="q-tag" href="#{anchor}">{escape(tag)} <span aria-hidden="true">&#8595;</span></a>
+      </li>''' for i, (q, a, tag, anchor) in enumerate(QUESTIONS, start=1))
+
+
 def icon_cards():
     return "".join(f'''
       <div class="feature icon-card">{_SVG.format(svg)}<h3>{escape(title)}</h3><p>{escape(text)}</p></div>'''
@@ -293,8 +330,10 @@ def index():
         # Start Here plus the first two page screenshots, stacked to fill the image panel beside the text (phones show the first)
         shots = "".join(f'<img src="assets/img/{r[k][0]}" alt="{escape(r[k][1])}" loading="lazy" width="1600" height="863">'
                         for k in ("start", "shot", "shot2") if r.get(k))
+        # card id = the short anchor the Questions cards link to; the old slug id stays as an alias for existing links
+        alias = f'<span id="{r["slug"]}" class="anchor-alias"></span>' if ANCHOR[r["slug"]] != r["slug"] else ""
         cards.append(f"""
-    <article class="report" id="{r['slug']}">
+    <article class="report" id="{ANCHOR[r['slug']]}">{alias}
       <div class="shot">{shots}</div>
       <div class="report-body">
         <p class="eyebrow">{escape(r['eyebrow'])}</p>
@@ -326,8 +365,18 @@ def index():
       <li><span class="stat-num">5,800+</span><span class="stat-label">Institutions</span></li>
       <li><span class="stat-num">209,000</span><span class="stat-label">Programs</span></li>
       <li><span class="stat-num">2014 to 2041</span><span class="stat-label">History to projection</span></li>
-      <li><span class="stat-num">0</span><span class="stat-label">Logins required</span></li>
+      <li><span class="stat-num">50</span><span class="stat-label">states, plus DC</span></li>
     </ul>
+  </div>
+</section>
+
+<section id="questions" aria-labelledby="questions-title">
+  <div class="wrap">
+    <h2 id="questions-title">Questions you can finally answer without a project.</h2>
+    <p class="section-lead">Each dashboard starts from a question a president, provost, trustee or IR director has asked out loud.
+    Each one ends in a chart you can put in front of a board.</p>
+    <ol class="q-grid">{question_cards()}
+    </ol>
   </div>
 </section>
 
@@ -362,7 +411,7 @@ def index():
 <section id="who">
   <div class="wrap">
     <h2>Who they're for</h2>
-    <p class="who-text">Presidents, provosts and trustees who want to see their institution next to the ones they actually compete with.
+    <p class="who-text">Presidents, provosts and trustees who want to see their institution next to the ones they measure themselves against.
     Institutional research offices that need a peer comparison today, not next quarter. Accreditation liaisons preparing a self-study.
     Anyone, including students, journalists and policy staff, who wants to see how a college compares.</p>
   </div>
