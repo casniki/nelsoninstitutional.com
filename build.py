@@ -26,7 +26,8 @@ REPORTS = [
         "tagline": "The measures in the NCES Data Feedback Report, for any institution, against the peers you choose.",
         "body": [
             "Enrollment, completions, student aid and net price, retention and graduation, finance and staffing, each shown as your "
-            "institution against the median of a comparison group: the same 2025 Carnegie classification and control by default, or peers you pick.",
+            "institution against the median of a comparison group: the same 2025 Carnegie classification and control by default, peers you "
+            "pick, or the comparison group NCES used for your own Data Feedback Report, to reproduce its medians.",
             "A scorecard puts 23 headline measures in one table with the difference from the median and your percentile, and the Finance "
             "Ratios page traces revenue, expense and instruction ratios from fiscal 2017 to 2024.",
             "A Financial Health page approximates the Composite Financial Index and its four ratios from IPEDS finance data (CIC/KPMG "
@@ -46,16 +47,19 @@ REPORTS = [
             "statements remain the source of record; the dashboard's Methodology page gives the formulas, page citations and a validation "
             "against CIC's published medians.",
         ],
-        "chips": ["Every IPEDS institution", "Collection years 2021–2024", "Finance ratios FY2017–2024"],
+        "chips": ["Every IPEDS institution", "2022–2025 DFRs (collections 2021-22 to 2024-25)", "Finance ratios FY2017–2024"],
         "url": "https://app.powerbi.com/view?r=eyJrIjoiZjQ3NDE4ZGEtMjE4Yy00NTNhLTg0ODYtZTA2YmMzODQ4YTliIiwidCI6IjAwNjU0MWU1LTM4OTctNDcxZC1hZGNhLTg1Nzg4NzM5ODVjNyJ9",
-        "start": ("dfr-start.jpg", "Start Here page: pick an institution and collection year; the header shows its approximated CFI and any Heightened Cash Monitoring status, and buttons open every page."),
+        "start": ("dfr-start.jpg", "Start Here page: pick an institution and year (2024-25, the 2025 DFR); the header shows its approximated CFI and any Heightened Cash Monitoring status, and buttons open every page."),
         "shot": ("dfr-scorecard.jpg", "IPEDS Data Feedback scorecard for an example university against 88 Carnegie peers."),
         "shot2": ("dfr-finance.jpg", "Finance Ratios page: eight ratio trends, fiscal years 2017 to 2024, with a by-year table."),
         "shot3": ("dfr-health.jpg", "Financial Health page: an example public university's primary reserve ratio against its Carnegie peers, "
                   "with approximated CFI ratios by fiscal year and counts of institutions whose operating gap is covered by reserves."),
         "pages": ["Scorecard of 23 headline measures", "Enrollment, Completions, Aid & Price, Outcomes",
-                  "Finance and Finance Ratios", "Financial Health ratios and FSA/HCM status", "Staff & Salaries", "Methodology, and Variables (the IPEDS form lines behind each ratio)"],
+                  "Pell Outcomes: award and enrollment rates by Pell status", "Finance and Finance Ratios",
+                  "Financial Health ratios and FSA/HCM status", "Staff & Libraries: salaries, staff by occupation, library collection and expenses",
+                  "Methodology, and Variables (the IPEDS form lines behind each ratio)"],
         "sources": ["NCES IPEDS Complete Data Files, including the derived variables behind the Data Feedback Report",
+                    "NCES Data Feedback Report comparison groups (IPEDS directory files, 2022–2025 DFRs)",
                     "2025 Carnegie Classifications (default comparison groups)"],
         "callout": None,
     },
