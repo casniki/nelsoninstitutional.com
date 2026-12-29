@@ -1,11 +1,15 @@
 # nelsoninstitutional.com
 
 Static website for Nelson Institutional Analytics, served by GitHub Pages at https://nelsoninstitutional.com.
-It showcases three free Power BI dashboards (publish-to-web links):
+It showcases seven free Power BI dashboards (publish-to-web links):
 
-- Institutional Stress Test
 - IPEDS Data Feedback, peer comparison
 - Program Earnings Accountability (PPD:2026)
+- Program Portfolio and Market Demand
+- Enrollment Market Outlook
+- Faculty and Staff Benchmarks
+- Institutional Stress Test
+- Trajectory: If Nothing Changes
 
 ## Editing
 All report text, links and screenshots live in the `REPORTS` list in `build.py`. After editing, run

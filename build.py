@@ -185,6 +185,50 @@ REPORTS = [
         "callout": "Stress signals only: not a measure of closure risk and not a prediction. Method adapted from Zemsky, Shaman and "
                    "Baldridge, The College Stress Test (Johns Hopkins University Press, 2020).",
     },
+    {
+        "slug": "trajectory",
+        "eyebrow": "If nothing changes",
+        "title": "Trajectory: If Nothing Changes",
+        "tagline": "Where institutions in your position historically went, a constant-share enrollment baseline to 2041, and reserve "
+                   "runway at the current operating gap.",
+        "body": [
+            "Transition tables pooled from past years show where institutions in each stress tier, CFI band and Stress vs Strength "
+            "quadrant were 1, 3 and 5 years later (1 and 3 for the CFI and quadrant tables), including those that closed or merged. An enrollment baseline holds each source "
+            "state's share constant against WICHE's projections, beside the institution's own share trend. A runway page computes years "
+            "until the primary reserve falls below 0.40 and the CFI below 3.0 if the operating gap persists. Baselines under stated "
+            "assumptions and observed history, not predictions; no page ranks institutions on a forward-looking measure.",
+        ],
+        # detail page only: the About and limitations box from the dashboard's Start Here page
+        "about": [
+            "Not a forecasting model. Every input comes from the other Nelson Institutional Analytics reports: stress tiers, quadrants and "
+            "retention from the Stress Test; the CFI and financial ratios from the IPEDS Data Feedback Report; source-state shares and "
+            "WICHE projections from Market Outlook.",
+            "Data years: stress tiers fall 2015 to 2024; CFI fiscal years 2017 to 2024; residence fall 2014 to 2024 (even years); WICHE "
+            "11th edition (December 2024), projections to 2041.",
+            "CFI and quadrant tables start in 2021: the financial history covers institutions still reporting in 2021 or later, so "
+            "earlier starts would miss most closures.",
+            "No page ranks institutions on a forward-looking measure, and there is no peer comparison here: peer context is in the "
+            "other reports.",
+        ],
+        "chips": ["Transitions 2015 to 2024", "Baseline to 2041", "Inputs from the other six reports"],
+        "url": "https://app.powerbi.com/view?r=eyJrIjoiZTBhNTg0MmYtY2I3Yy00NmZkLTkzMTQtMjQ2ZWY2NTM4NWJkIiwidCI6IjAwNjU0MWU1LTM4OTctNDcxZC1hZGNhLTg1Nzg4NzM5ODVjNyJ9",
+        "start": ("tr-start.jpg", "Start Here page: pick an institution; the header shows its stress tier, CFI and runway at the current gap, "
+                  "and buttons open the three pages."),
+        "shot": ("tr-transitions.jpg", "Where Institutions Went page for an example private university: stress-tier, CFI-band and quadrant "
+                 "transition tables for its sector with its current row highlighted, its own path, and a plain-language reading of each row."),
+        "shot2": ("tr-runway.jpg", "Runway page: years until the primary reserve falls below 0.40 and the CFI below 3.0 at the current "
+                  "operating gap, with actual ratios from fiscal 2017 and the projection under the stated assumptions."),
+        "pages": ["Where Institutions Went: transition tables for stress tier, CFI band and quadrant, and the institution's own path",
+                  "Enrollment Baseline: constant-share first-year baseline to 2041, share trend and a stylized headcount",
+                  "Runway: years to a 0.40 primary reserve and a 3.0 CFI at the current gap, with what-if gaps",
+                  "Methodology and sources"],
+        "sources": ["This site's Institutional Stress Test, IPEDS Data Feedback and Enrollment Market Outlook dashboards (every input)",
+                    "NCES IPEDS Complete Data Files, through those dashboards",
+                    "WICHE, Knocking at the College Door, 11th edition (December 2024)",
+                    "Zemsky, Shaman and Baldridge (2020); KPMG/Prager Handbook, 7th edition; Tandberg, SHEEO (2018)"],
+        "callout": "Baselines under stated assumptions and observed history, not predictions. Transition tables are observed frequencies "
+                   "in past data, not probabilities for any institution.",
+    },
 ]
 
 
@@ -248,6 +292,8 @@ def foot(depth):
 
 
 def ext(url, label, cls="btn btn-primary"):
+    if not url:   # report not published yet: a visibly disabled button, never a dead link
+        return f'<span class="{cls}" aria-disabled="true" style="opacity:.55;cursor:default">Link coming soon</span>'
     return (f'<a class="{cls}" href="{escape(url)}" target="_blank" rel="noopener">{escape(label)} '
             f'<span aria-hidden="true">&#8599;</span><span class="skip-text" style="position:absolute;left:-9999px">(opens in a new tab)</span></a>')
 
@@ -262,8 +308,8 @@ DIFFERENT = [
      "That work is done here, once, for everyone."),
     ('<circle cx="9" cy="8" r="3"/><path d="M3.5 19a5.5 5.5 0 0 1 11 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14.2A4.5 4.5 0 0 1 21 18.5"/>',
      "Peers you choose.",
-     "Every dashboard defaults to the same Carnegie classification and control, and every one lets you pick your own comparison "
-     "group. The peer choice is the analysis."),
+     "Every peer-comparison dashboard defaults to the same Carnegie classification and control and lets you pick your own group. "
+     "The peer choice is the analysis."),
     ('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/><path d="M8.5 7.5h7M8.5 11h5"/>',
      "Published methods.",
      "The stress test follows Zemsky, Shaman and Baldridge; the financial ratios follow the KPMG/Prager Handbook with constants cited "
@@ -281,9 +327,9 @@ DIFFERENT = [
 ]
 
 
-# "Questions you can finally answer": six cards, each linking to its dashboard card (anchor ids in ANCHOR)
+# "Questions you can finally answer": seven cards, each linking to its dashboard card (anchor ids in ANCHOR)
 ANCHOR = {"ipeds-data-feedback": "dfr", "program-earnings": "earnings", "program-market": "program-market",
-          "market-outlook": "outlook", "faculty-staff": "faculty", "stress-test": "stress"}
+          "market-outlook": "outlook", "faculty-staff": "faculty", "stress-test": "stress", "trajectory": "trajectory"}
 QUESTIONS = [
     ("Ever wanted to pull up an institution's Data Feedback Report and set it beside five schools you chose, instead of the "
      "Carnegie group NCES picked for you?",
@@ -305,6 +351,9 @@ QUESTIONS = [
     ("Ever wanted market stress and financial strength on the same chart, instead of in two separate consultant reports?",
      "A Zemsky-method stress score beside a Prager-method CFI, never blended, with the method printed next to the result. "
      "Stress signals, not predictions.", "Institutional Stress Test", "stress"),
+    ("Ever asked what happens if nothing changes?",
+     "Where institutions like yours went in past years, your first-year class at constant share through 2041, and how many years the "
+     "reserves last at the current operating gap.", "Trajectory: If Nothing Changes", "trajectory"),
 ]
 
 
@@ -357,8 +406,9 @@ def index():
   <div class="wrap">
     <p class="eyebrow hero-eyebrow">Free dashboards for higher education · IPEDS · ED Program Performance Data · WICHE · BLS</p>
     <h1>Put any college in context, <em>with the data the government already publishes.</em></h1>
-    <p class="lead">Six free dashboards that assemble public higher-education data for every U.S. institution: peer comparison,
-    program earnings and demand, the enrollment market ahead, staffing and salaries, and market stress beside financial strength.</p>
+    <p class="lead">Seven free dashboards that assemble public higher-education data for every U.S. institution: peer comparison,
+    program earnings and demand, the enrollment market ahead, staffing and salaries, market stress beside financial strength, and
+    what happens if nothing changes.</p>
     <div class="btns">
       <a class="btn btn-primary" href="#dashboards">Open the dashboards</a>
       <a class="btn btn-ghost" href="#how">How it works</a>
@@ -423,7 +473,7 @@ def index():
   <div class="wrap">
     <h2>Dashboards</h2>
     <p class="section-lead">Each dashboard covers every institution in its source data and opens in your browser; no account or download
-    needed. Screenshots show an example public university.</p>
+    needed. Screenshots show example universities.</p>
     <div class="reports">{''.join(cards)}
     </div>
   </div>
@@ -445,7 +495,7 @@ def index():
         Loma Linda he spent 25 years as medical director of a health education nonprofit, leading international health education
         initiatives. He holds a Doctor of Medicine and a Master of Science in Health Professions Education.</p>
         <p>He also works with individual institutions on peer analysis, accreditation evidence and dashboard development.</p>
-        <p>Nelson Institutional Analytics is an independent project. Across its six dashboards there are 59 pages and about 18.6 million
+        <p>Nelson Institutional Analytics is an independent project. Across its seven dashboards there are 65 pages and about 19.2 million
         rows of public data. The dashboards are free to use and share. They are not affiliated with or endorsed by any university or
         government agency, and they describe patterns in public data rather than making predictions about any institution.</p>
       </div>
@@ -483,6 +533,13 @@ def detail(r):
     s3 = r.get("shot3")   # optional third screenshot, full width under the first two
     shot3 = (f'\n    <figure class="wide"><img src="../assets/img/{s3[0]}" alt="{escape(s3[1])}" loading="lazy" width="1600" height="863">\n'
              f'      <figcaption>{escape(s3[1])}</figcaption></figure>') if s3 else ""
+    embed = (f'''<div class="embed">
+    <iframe title="{escape(r['title'])} dashboard" src="{escape(r['url'])}" loading="lazy" allowfullscreen></iframe>
+  </div>
+  <p class="embed-note">Use the dashboard here, or {ext(r['url'], 'open it full screen', 'inline')}. Pick an institution in the
+  left panel to begin.</p>''' if r["url"] else '<p class="embed-note">The embedded dashboard will appear here when it is published.</p>')
+    about = r.get("about")
+    about = ('<h2>About and limitations</h2><ul>' + "".join(f"<li>{escape(p)}</li>" for p in about) + "</ul>") if about else ""
     html = head(f"{r['title']} | Nelson Institutional Analytics, higher-education dashboards", r["tagline"], f"reports/{r['slug']}.html", 1)
     html += f"""<main id="main">
 <div class="wrap">
@@ -493,16 +550,12 @@ def detail(r):
     <p class="tagline" style="font-size:20px;color:var(--muted);margin:0 0 14px">{escape(r['tagline'])}</p>
     <ul class="chips" aria-label="Coverage">{chips}</ul>
   </div>
-  <div class="embed">
-    <iframe title="{escape(r['title'])} dashboard" src="{escape(r['url'])}" loading="lazy" allowfullscreen></iframe>
-  </div>
-  <p class="embed-note">Use the dashboard here, or {ext(r['url'], 'open it full screen', 'inline')}. Pick an institution in the
-  left panel to begin.</p>
+  {embed}
   <div class="detail-info">
     <div class="side">
       <h2>What it shows</h2>
       {body}
-      {callout}
+      {callout}{about}
     </div>
     <div class="side">
       <h2>Pages</h2>
@@ -540,3 +593,6 @@ if __name__ == "__main__":
         detail(r)
     sitemap()
     print("built index.html,", len(REPORTS), "report pages, sitemap.xml, robots.txt")
+    for r in REPORTS:
+        if not r["url"]:
+            print(f"WARNING: {r['slug']} has no publish-to-web URL yet; its buttons read 'Link coming soon'.")
