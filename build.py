@@ -350,12 +350,12 @@ def index():
       </div>
     </article>""")
     html = head("Nelson Institutional Analytics | Free higher-education dashboards",
-                "Free, public dashboards that put any U.S. college or university in context: market stress, peer comparison, program earnings "
+                "Free, public higher-education dashboards that put any U.S. college or university in context: market stress, peer comparison, program earnings "
                 "and demand, enrollment outlook, and staffing, built from public data.", "", 0)
     html += f"""<main id="main">
 <section class="hero">
   <div class="wrap">
-    <p class="eyebrow hero-eyebrow">IPEDS · ED Program Performance Data · WICHE · BLS · Public data, published methods</p>
+    <p class="eyebrow hero-eyebrow">Free dashboards for higher education · IPEDS · ED Program Performance Data · WICHE · BLS</p>
     <h1>Put any college in context, <em>with the data the government already publishes.</em></h1>
     <p class="lead">Six free dashboards that assemble public higher-education data for every U.S. institution: peer comparison,
     program earnings and demand, the enrollment market ahead, staffing and salaries, and market stress beside financial strength.</p>
@@ -439,15 +439,15 @@ def index():
         Allied Health Professions for 19 years. He is the university's Accreditation Liaison Officer to the WASC Senior College and
         University Commission and its IPEDS keyholder, coordinating reporting across roughly twenty programmatic accreditors. He built
         WSCUC's original Key Indicators Dashboard, the peer-comparison tool the Commission provides to its member institutions, and is a
-        graduate of WSCUC's Assessment Leadership Academy. Across the six dashboards there are 59 pages and about 18.6 million rows of public data.</p>
+        graduate of WSCUC's Assessment Leadership Academy.</p>
         <p>He is known in higher education for data visualization and has presented nationally and in Australasia, including workshops
         for Microsoft Higher Education, on turning institutional data into evidence for accreditation, planning, and governance. Before
         Loma Linda he spent 25 years as medical director of a health education nonprofit, leading international health education
         initiatives. He holds a Doctor of Medicine and a Master of Science in Health Professions Education.</p>
         <p>He also works with individual institutions on peer analysis, accreditation evidence and dashboard development.</p>
-        <p>Nelson Institutional Analytics is an independent project. The dashboards are free to
-        use and share. They are not affiliated with or endorsed by any university or government agency, and they describe patterns in
-        public data rather than making predictions about any institution.</p>
+        <p>Nelson Institutional Analytics is an independent project. Across its six dashboards there are 59 pages and about 18.6 million
+        rows of public data. The dashboards are free to use and share. They are not affiliated with or endorsed by any university or
+        government agency, and they describe patterns in public data rather than making predictions about any institution.</p>
       </div>
     </div>
     <div class="contact-card" id="contact">
@@ -483,7 +483,7 @@ def detail(r):
     s3 = r.get("shot3")   # optional third screenshot, full width under the first two
     shot3 = (f'\n    <figure class="wide"><img src="../assets/img/{s3[0]}" alt="{escape(s3[1])}" loading="lazy" width="1600" height="863">\n'
              f'      <figcaption>{escape(s3[1])}</figcaption></figure>') if s3 else ""
-    html = head(f"{r['title']} | Nelson Institutional Analytics", r["tagline"], f"reports/{r['slug']}.html", 1)
+    html = head(f"{r['title']} | Nelson Institutional Analytics, higher-education dashboards", r["tagline"], f"reports/{r['slug']}.html", 1)
     html += f"""<main id="main">
 <div class="wrap">
   <p class="crumbs"><a href="../index.html#dashboards">&larr; All dashboards</a></p>
