@@ -444,6 +444,7 @@ def index():
         for Microsoft Higher Education, on turning institutional data into evidence for accreditation, planning, and governance. Before
         Loma Linda he spent 25 years as medical director of a health education nonprofit, leading international health education
         initiatives. He holds a Doctor of Medicine and a Master of Science in Health Professions Education.</p>
+        <p>He also works with individual institutions on peer analysis, accreditation evidence and dashboard development.</p>
         <p>Nelson Institutional Analytics is an independent project. The dashboards are free to
         use and share. They are not affiliated with or endorsed by any university or government agency, and they describe patterns in
         public data rather than making predictions about any institution.</p>
@@ -451,7 +452,7 @@ def index():
     </div>
     <div class="contact-card" id="contact">
       <h2 style="font-size:24px">Contact</h2>
-      <p>Questions, corrections or ideas for a new dashboard:</p>
+      <p>Questions, corrections, ideas for a new dashboard, or help applying these to your institution:</p>
       <p><a class="mail" href="mailto:{EMAIL}">{EMAIL}</a></p>
     </div>
   </div>
