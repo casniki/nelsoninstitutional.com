@@ -67,10 +67,11 @@ REPORTS = [
         "slug": "program-earnings",
         "eyebrow": "Program accountability",
         "title": "Program Earnings Accountability (PPD:2026)",
-        "tagline": "How each program at a college fares on the new federal earnings test.",
+        "tagline": "How each program at a college fares on the new federal earnings test, in the Department's 2026 data.",
         "body": [
-            "Built from the Department of Education's 2026 Program Performance Data, it shows which programs pass, are at risk or fail the "
-            "earnings test in the STATS and Earnings Accountability final rule, with each program's benchmark, debt and enrollment trends.",
+            "Built from the Department of Education's 2026 Program Performance Data, it shows which programs pass or fail the earnings test "
+            "behind the STATS and Earnings Accountability final rule, and which pass by less than 10% (the report's own at-risk flag), "
+            "with each program's benchmark, median debt and enrollment trends.",
             "Compare against Carnegie peers or institutions you pick, see national and state context, and drill into any program for "
             "six-digit CIP earnings, loan outcomes and published program length.",
         ],
@@ -96,7 +97,7 @@ REPORTS = [
             "Each program links to the occupations it prepares for, with projected employment change, annual openings and wages nationally "
             "(BLS) or for the institution's state, and an opportunity scan of programs peers offer that the institution does not.",
         ],
-        "chips": ["Every IPEDS institution", "Awards 2014-15 to 2024-25", "Projections to 2035"],
+        "chips": ["Every IPEDS institution", "Awards 2014-15 to 2024-25", "National projections to 2035"],
         "url": "https://app.powerbi.com/view?r=eyJrIjoiZjE2ZWViMzUtNDJlYy00NGM4LWJjOGUtYmRkNDU2MDZmZGUzIiwidCI6IjAwNjU0MWU1LTM4OTctNDcxZC1hZGNhLTg1Nzg4NzM5ODVjNyJ9",
         "start": ("pm-start.jpg", "Start Here page: pick an institution; the header shows its awards and five-year change, and buttons open the portfolio questions and every page."),
         "shot": ("pm-portfolio.jpg", "Portfolio overview for an example university: four question tiles (supply, market position, job demand, opportunity), awards by field and a ten-year index."),
@@ -112,7 +113,7 @@ REPORTS = [
         "slug": "market-outlook",
         "eyebrow": "Enrollment outlook",
         "title": "Enrollment Market Outlook",
-        "tagline": "Where a college's first-year students come from, and how fast those states' high-school graduating classes will shrink.",
+        "tagline": "Where a college's first-year students come from, and how those states' high-school graduating classes are projected to change.",
         "body": [
             "State-by-state residence of each institution's first-time undergraduates (IPEDS, even years since 2014) is weighted against "
             "WICHE's projections of high-school graduates to 2041, giving one demographic exposure figure for 2028, 2033 and 2041.",
@@ -157,10 +158,11 @@ REPORTS = [
         "slug": "stress-test",
         "eyebrow": "Market position",
         "title": "Institutional Stress Test",
-        "tagline": "Four market-position signals for every U.S. college, measured against its national sector.",
+        "tagline": "Four market-position signals for every college in the U.S. and its territories, measured against its national sector.",
         "body": [
-            "New students, retention, market price and external support, each tracked over ten years. Every indicator is compared with all "
-            "institutions in the same sector nationally; a stress score counts how many fall in the bottom 20% (Alert) or bottom 10% (Warning).",
+            "New students, retention, market price and external support, each tracked over up to ten years (price and finance through "
+            "2023-24). Every indicator is compared with all institutions in the same sector nationally (the three less-than-2-year sectors "
+            "share one group); the stress score gives 2 points for each indicator in the bottom 10% (Warning) and 1 for the bottom 20% (Alert).",
             "Pick an institution to see its score, the data year behind each indicator, a peer heatmap for its comparison group, and the "
             "financial context: discount rate, tuition dependency, margins, reserves and the federal composite score.",
             "A Stress vs Strength page plots market stress against an approximated Composite Financial Index (CFI) from this site's IPEDS "
@@ -288,8 +290,8 @@ QUESTIONS = [
      "Every DFR measure for every IPEDS institution, plus the financial-health ratios the printed report leaves out, against any "
      "peer group you build.", "IPEDS Data Feedback, peer comparison", "dfr"),
     ("Ever wondered which of your programs pass the new federal earnings test, and how your peers fare on the same programs?",
-     "Pass, fail or not tested for every 6-digit CIP program in the Department's 2026 Program Performance Data, with earnings "
-     "against the benchmark and debt and enrollment trends.", "Program Earnings Accountability", "earnings"),
+     "Pass, fail or not tested for every program (4-digit CIP code and credential level) in the Department's 2026 Program Performance "
+     "Data, with earnings against the benchmark and median debt and enrollment trends.", "Program Earnings Accountability", "earnings"),
     ("Ever needed to know whether a program you're thinking of launching is growing anywhere, and whether anyone is hiring its "
      "graduates?",
      "Every 4-digit CIP program at every institution since 2014-15, its growth against state and nation, its market share, and "
@@ -298,7 +300,7 @@ QUESTIONS = [
      "Your actual source states, weighted against WICHE's projections of high-school graduates to 2041, in one exposure figure "
      "against peers and the nation.", "Enrollment Market Outlook", "outlook"),
     ("Ever had the administrative bloat argument with nothing but anecdotes?",
-     "Ten years of instructional versus administrative headcount, students per faculty, tenure-track share and salaries by rank, "
+     "Ten years of instructional versus administrative headcount, students per instructor, tenure-track share and salaries by rank, "
      "against anyone you choose.", "Faculty and Staff Benchmarks", "faculty"),
     ("Ever wanted market stress and financial strength on the same chart, instead of in two separate consultant reports?",
      "A Zemsky-method stress score beside a Prager-method CFI, never blended, with the method printed next to the result. "
@@ -355,7 +357,7 @@ def index():
   <div class="wrap">
     <p class="eyebrow hero-eyebrow">IPEDS · ED Program Performance Data · WICHE · BLS · Public data, published methods</p>
     <h1>Put any college in context, <em>with the data the government already publishes.</em></h1>
-    <p class="lead">Six free dashboards that assemble federal higher-education data for every U.S. institution: peer comparison,
+    <p class="lead">Six free dashboards that assemble public higher-education data for every U.S. institution: peer comparison,
     program earnings and demand, the enrollment market ahead, staffing and salaries, and market stress beside financial strength.</p>
     <div class="btns">
       <a class="btn btn-primary" href="#dashboards">Open the dashboards</a>
@@ -363,9 +365,9 @@ def index():
     </div>
     <ul class="stats" aria-label="At a glance">
       <li><span class="stat-num">5,800+</span><span class="stat-label">Institutions</span></li>
-      <li><span class="stat-num">209,000</span><span class="stat-label">Programs</span></li>
+      <li><span class="stat-num">209,000</span><span class="stat-label">Programs in ED's earnings data</span></li>
       <li><span class="stat-num">2012 to 2041</span><span class="stat-label">History to projection</span></li>
-      <li><span class="stat-num">50</span><span class="stat-label">states, plus DC, Puerto Rico and the territories</span></li>
+      <li><span class="stat-num">50</span><span class="stat-label">states, DC and the territories</span></li>
     </ul>
   </div>
 </section>
@@ -437,7 +439,7 @@ def index():
         Allied Health Professions for 19 years. He is the university's Accreditation Liaison Officer to the WASC Senior College and
         University Commission and its IPEDS keyholder, coordinating reporting across roughly twenty programmatic accreditors. He built
         WSCUC's original Key Indicators Dashboard, the peer-comparison tool the Commission provides to its member institutions, and is a
-        graduate of WSCUC's Assessment Leadership Academy.</p>
+        graduate of WSCUC's Assessment Leadership Academy. Across the six dashboards there are 59 pages and about 18.6 million rows of public data.</p>
         <p>He is known in higher education for data visualization and has presented nationally and in Australasia, including workshops
         for Microsoft Higher Education, on turning institutional data into evidence for accreditation, planning, and governance. Before
         Loma Linda he spent 25 years as medical director of a health education nonprofit, leading international health education
