@@ -260,7 +260,7 @@ def head(title, desc, path, depth):
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="{up}index.html" aria-label="Nelson Institutional Analytics, home">
-      <img src="{up}assets/img/nia-mark.png" alt="" width="40" height="40">
+      <img src="{up}assets/img/nia-mark.png" alt="" width="52" height="52">
       <span><span class="brand-name">Nelson</span><span class="brand-sub">Institutional Analytics</span></span>
     </a>
     <nav class="nav" aria-label="Main">
