@@ -73,7 +73,7 @@ REPORTS = [
             "behind the STATS and Earnings Accountability final rule, and which pass by less than 10% (the report's own at-risk flag), "
             "with each program's benchmark, median debt and enrollment trends.",
             "Compare against Carnegie peers or institutions you pick, see national and state context, and drill into any program for "
-            "six-digit CIP earnings, loan outcomes and published program length.",
+            "its 6-digit CIP earnings (the Department's 3-year earnings file), loan delinquency and default, and published program length.",
         ],
         "chips": ["Every program in PPD:2026", "ED release of January 2026", "Earnings in 2024 dollars"],
         "url": "https://app.powerbi.com/view?r=eyJrIjoiY2M4Y2QyOGYtMzkyMS00NGExLWIwOGEtMGY0NTZhZTcxMjQzIiwidCI6IjAwNjU0MWU1LTM4OTctNDcxZC1hZGNhLTg1Nzg4NzM5ODVjNyJ9",
