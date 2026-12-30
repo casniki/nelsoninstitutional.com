@@ -17,8 +17,9 @@ All report text, links and screenshots live in the `REPORTS` list in `build.py`.
     python build.py
 
 and commit the regenerated `index.html`, `reports/*.html` and `sitemap.xml`. Styles are in `assets/css/site.css`;
-images in `assets/img/` (logo files come from `C:\code\stats\brand`: `make_logos.py` draws them from the SVG masters in
-`brand/source`; favicons, the touch icon, `icon-512.png`, `og-image.png` and `/favicon.ico` included).
+images in `assets/img/` (logo files come from `C:\code\stats\brand`: `make_logos.py` builds them from the v2 brand package in
+`brand/source` (NIA lettermark; the header and footer use the horizontal logo, `nia-lockup-white.png` in dark mode); favicons,
+the touch icon, `icon-512.png`, `og-image.png` and `/favicon.ico` included).
 
 ## Domain
 `CNAME` holds `nelsoninstitutional.com`. DNS at the registrar:

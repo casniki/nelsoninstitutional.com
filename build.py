@@ -249,6 +249,7 @@ def head(title, desc, path, depth):
 <meta property="og:image" content="{SITE}/assets/img/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="32x32" href="{up}assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="{up}assets/img/favicon-16.png">
 <link rel="apple-touch-icon" href="{up}assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -260,8 +261,7 @@ def head(title, desc, path, depth):
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="{up}index.html" aria-label="Nelson Institutional Analytics, home">
-      <img src="{up}assets/img/nia-mark.png" alt="" width="52" height="52">
-      <span><span class="brand-name">Nelson</span><span class="brand-sub">Institutional Analytics</span></span>
+      <picture><source srcset="{up}assets/img/nia-lockup-white.png" media="(prefers-color-scheme: dark)"><img src="{up}assets/img/nia-lockup.png" alt="" width="293" height="52"></picture>
     </a>
     <nav class="nav" aria-label="Main">
       <a href="{up}index.html#dashboards">Dashboards</a>
@@ -279,7 +279,7 @@ def foot(depth):
     up = "../" * depth
     return f"""<footer class="site-footer">
   <div class="wrap">
-    <img src="{up}assets/img/nia-lockup.png" alt="Nelson Institutional Analytics" width="170">
+    <img src="{up}assets/img/nia-lockup.png" alt="Nelson Institutional Analytics" width="260">
     <div>
       <p>{escape(DISCLAIMER)}</p>
       <p>&copy; {YEAR} W. Kenneth Nelson. Contact: <a href="mailto:{EMAIL}">{EMAIL}</a></p>
