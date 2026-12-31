@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://nelsoninstitutional.com/sitemap.xml
+Sitemap: https://nia.report/sitemap.xml
