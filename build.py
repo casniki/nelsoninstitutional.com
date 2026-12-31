@@ -144,7 +144,7 @@ REPORTS = [
         "slug": "faculty-staff",
         "eyebrow": "Staffing and salaries",
         "title": "Faculty and Staff Benchmarks",
-        "tagline": "Staffing structure, ten-year staffing growth and faculty salaries by rank, against peers.",
+        "tagline": "Staffing structure, ten-year headcount growth, and faculty salaries by rank, all benchmarked against peers.",
         "body": [
             "Full-time staff in four groups (instructional; research and public service; student-facing support; management and "
             "administrative support), with other operations shown separately, from 2014 to 2024: the mix, the growth of instructional "
