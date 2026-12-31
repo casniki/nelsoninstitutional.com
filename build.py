@@ -25,20 +25,20 @@ REPORTS = [
         "title": "IPEDS Data Feedback, peer comparison",
         "tagline": "The measures in the NCES Data Feedback Report, for any institution, against the peers you choose.",
         "body": [
-            "Enrollment, completions, student aid and net price, retention and graduation, finance and staffing, each shown as your "
+            "Enrollment, completions, student aid and net price, retention and graduation, and finance and staffing, each shown as your "
             "institution against the median of a comparison group: the same 2025 Carnegie classification and control by default, peers you "
             "pick, or the comparison group NCES assigned for your Data Feedback Report (2022 to 2025 editions), which reproduces the printed "
             "medians when NCES chose the group.",
             "A scorecard puts 23 headline measures in one table with the difference from the median and your percentile, and the Finance "
-            "Ratios page traces revenue, expense and instruction ratios from fiscal 2017 to 2024.",
+            "Ratios page traces revenue, expense, and instruction ratios from fiscal 2017 to 2024.",
             "A Financial Health page approximates the Composite Financial Index and its four ratios from IPEDS finance data (KPMG/Prager "
             "method, seventh-edition conversion values and weights as tabulated by CIC), alongside the federal composite score and Heightened Cash Monitoring status. These are "
             "approximations: audited financial statements are the source of record.",
         ],
         # detail page only (kept off the homepage card so the card stays short)
         "detail_body": [
-            "The CFI follows the method in Strategic Financial Analysis for Higher Education (Tahey, Salluzzo, Prager, Mezzina and Cowen, "
-            "7th edition): primary reserve, viability, return on net assets and net operating revenues, converted to strength factors and "
+            "The CFI follows the method in Strategic Financial Analysis for Higher Education (Tahey, Salluzzo, Prager, Mezzina, and Cowen, "
+            "7th edition): primary reserve, viability, return on net assets, and net operating revenues, converted to strength factors and "
             "weighted 35/35/20/10 on a scale of -4 to 10, with 3.0 as the Handbook's threshold for financial health. The ratios are built "
             "from IPEDS Finance, the same public-data approach the Council of Independent Colleges has used in its Financial Indicators "
             "Tool since 2007. Because IPEDS doesn't separate the endowment spending distribution from other investment return, a separate "
@@ -46,7 +46,7 @@ REPORTS = [
             "whose operations have run a deficit in the latest year and at least one of the two before. Public institutions are shown but "
             "not flagged: their margins carry pension and retiree-health accruals and their endowments are often held by a system or "
             "foundation, so their IPEDS figures aren't comparable. Audited financial "
-            "statements remain the source of record; the dashboard's Methodology page gives the formulas, page citations and a validation "
+            "statements remain the source of record; the dashboard's Methodology page gives the formulas, page citations, and a validation "
             "against CIC's published medians.",
         ],
         "chips": ["Every IPEDS institution", "2022–2025 DFRs (collections 2021-22 to 2024-25)", "Finance ratios FY2017–2024"],
@@ -59,7 +59,7 @@ REPORTS = [
                   "reserves or investment return."),
         "pages": ["Scorecard of 23 headline measures", "Enrollment, Completions, Aid & Price, Outcomes",
                   "Pell Outcomes: award and enrollment rates by Pell status", "Finance and Finance Ratios",
-                  "Financial Health ratios and FSA/HCM status", "Staff & Libraries: salaries, staff by occupation, library collection and expenses",
+                  "Financial Health ratios and FSA/HCM status", "Staff & Libraries: salaries, staff by occupation, and library collection and expenses",
                   "Methodology, and Variables (the IPEDS form lines behind each ratio)"],
         "sources": ["NCES IPEDS Complete Data Files, including the derived variables behind the Data Feedback Report",
                     "NCES Data Feedback Report comparison groups (IPEDS directory files, 2022–2025 DFRs)",
@@ -76,14 +76,14 @@ REPORTS = [
         "body": [
             "Built from the Department of Education's 2026 Program Performance Data, it shows which programs pass or fail ED's earnings test "
             "in this pre-rule data (the test the STATS and Earnings Accountability final rule adopts), and which pass by less than 10% (the report's own at-risk flag), "
-            "with each program's benchmark, median debt and enrollment trends.",
+            "with each program's benchmark, median debt, and enrollment trends.",
             "Compare against its 30 most similar Carnegie peers (the default) or institutions you pick, see national and state context, and drill into any program for "
             "its 6-digit CIP earnings (the Department's 3-year earnings file), loan delinquency and default, and published program length.",
         ],
         "chips": ["Every program in PPD:2026", "ED release of January 2026", "Earnings in 2024 dollars"],
         "url": "https://app.powerbi.com/view?r=eyJrIjoiY2M4Y2QyOGYtMzkyMS00NGExLWIwOGEtMGY0NTZhZTcxMjQzIiwidCI6IjAwNjU0MWU1LTM4OTctNDcxZC1hZGNhLTg1Nzg4NzM5ODVjNyJ9",
-        "start": ("ppd-start.jpg", "Start Here page: pick an institution and filters, then open the overview, test results or any other page."),
-        "shot": ("ppd-overview.jpg", "Program Earnings overview for an example university: programs tested, passing, at risk and failing."),
+        "start": ("ppd-start.jpg", "Start Here page: pick an institution and filters, then open the overview, test results, or any other page."),
+        "shot": ("ppd-overview.jpg", "Program Earnings overview for an example university: programs tested, passing, at risk, and failing."),
         "shot2": ("ppd-benchmark.jpg", "Earnings vs Benchmark page: each tested program's median earnings against its benchmark."),
         "pages": ["Institution Overview and Earnings Test Results", "Earnings vs Benchmark and Peer Comparison",
                   "Enrollment and Aid Trends, Debt and Earnings", "National and State Context, Benchmarks, Program Drillthrough, Data Dictionary"],
@@ -101,16 +101,16 @@ REPORTS = [
         "body": [
             "Every program (4-digit CIP code and award level) at every institution, 2014-15 to 2024-25: growth against the same program in "
             "its state and nationally, its share of each market, and the other institutions in the state that confer it.",
-            "Each program links to the occupations it prepares for, with projected employment change, annual openings and wages nationally "
+            "Each program links to the occupations it prepares for, with projected employment change, annual openings, and wages nationally "
             "(BLS) or for the institution's state, and an opportunity scan of programs its peers offer, or its state confers, that the institution does not.",
         ],
         "chips": ["Every IPEDS institution", "Awards 2014-15 to 2024-25", "National projections to 2035"],
         "url": "https://app.powerbi.com/view?r=eyJrIjoiZjE2ZWViMzUtNDJlYy00NGM4LWJjOGUtYmRkNDU2MDZmZGUzIiwidCI6IjAwNjU0MWU1LTM4OTctNDcxZC1hZGNhLTg1Nzg4NzM5ODVjNyJ9",
         "start": ("pm-start.jpg", "Start Here page: pick an institution; the header shows its awards and five-year change, and buttons open the portfolio questions and every page."),
-        "shot": ("pm-portfolio.jpg", "Portfolio overview for an example university: four question tiles (supply, market position, job demand, opportunity), awards by field and a ten-year index."),
+        "shot": ("pm-portfolio.jpg", "Portfolio overview for an example university: four question tiles (supply, market position, job demand, opportunity), awards by field, and a ten-year index."),
         "shot2": ("pm-growth.jpg", "Program Growth page: each program's five-year change against the national change, with a program table."),
         "pages": ["Portfolio overview", "Program Growth and Market Share", "Job Demand for linked occupations",
-                  "Opportunity Scan, Program Detail, Methodology and Coverage"],
+                  "Opportunity Scan, Program Detail, Methodology, and Coverage"],
         "sources": ["NCES IPEDS Completions and programs offered; CIP 2010-to-2020 and CIP-to-SOC crosswalks",
                     "BLS Employment Projections and Occupational Employment and Wage Statistics", "Projections Central state projections",
                     "U.S. Department of Education Program Performance Data (earnings link)"],
@@ -124,7 +124,7 @@ REPORTS = [
         "body": [
             "State-by-state residence of each institution's first-time undergraduates (IPEDS, fall 2024, or fall 2022 and 2024 pooled) is "
             "weighted against WICHE's projections of high-school graduates to 2041, giving a demographic exposure figure for each horizon "
-            "from the class of 2023: 2028, 2033 and 2041.",
+            "from the class of 2023: 2028, 2033, and 2041.",
             "Compare it with the peer median and the nation, see the contribution of every source state, track how the source mix has "
             "shifted since fall 2014, and see an adult-learner view of the 25-to-44 population in the institution's home state (the only "
             "figure for institutions with too few first-year students).",
@@ -132,7 +132,7 @@ REPORTS = [
         "chips": ["5,356 institutions with fall 2024 residence data", "WICHE 11th edition", "Projections to 2041"],
         "url": "https://app.powerbi.com/view?r=eyJrIjoiZTZlZGQ4ZmUtZmQ4Ni00ZjRlLWFkM2UtNzkwYmMzNWY5YzJhIiwidCI6IjAwNjU0MWU1LTM4OTctNDcxZC1hZGNhLTg1Nzg4NzM5ODVjNyJ9",
         "start": ("mo-start.jpg", "Start Here page: pick an institution; the header shows its ten-year demographic exposure and tier, and buttons open the four questions and every page."),
-        "shot": ("mo-overview.jpg", "Enrollment Market Outlook overview for an example university: four question tiles (where students come from, how the pool changes, demographic exposure and tier, peers and nation), top source states and the adult-learner view."),
+        "shot": ("mo-overview.jpg", "Enrollment Market Outlook overview for an example university: four question tiles (where students come from, how the pool changes, demographic exposure and tier, peers and nation), top source states, and the adult-learner view."),
         "shot2": ("mo-pool.jpg", "Pool Projections page: projected high-school graduates in the five largest source states and the nation, 2023 = 100."),
         "pages": ["Overview: demographic exposure and tier", "Source States and Pool Projections", "Peer Comparison and Trend",
                   "Methodology"],
@@ -170,7 +170,7 @@ REPORTS = [
         "tagline": "Four market-position signals (three for for-profits) for every U.S. college, territories included, that enrolls "
                    "first-time, full-time undergraduates, measured against its national sector.",
         "body": [
-            "New students, retention, market price and external support, each tracked over up to ten years (price and finance through "
+            "New students, retention, market price, and external support, each tracked over up to ten years (price and finance through "
             "2023-24). Every indicator is compared with institutions in the same sector nationally (first-year cohorts of 50 or more; the three less-than-2-year sectors "
             "share one group); the stress score gives 2 points for each indicator in the bottom 10% (Warning) and 1 for the bottom 20% (Alert).",
             "Pick an institution to see its score, the data year behind each indicator, a peer heatmap for its comparison group, and the "
@@ -196,25 +196,25 @@ REPORTS = [
                     "U.S. Department of Education, FSA Financial Responsibility Composite Scores", "BLS Consumer Price Index (CPI-U)",
                     "KPMG; Prager, Sealy & Co.; Attain, Strategic Financial Analysis for Higher Education, 7th edition (CFI, via this "
                     "site's IPEDS Data Feedback dashboard)"],
-        "callout": "Stress signals only: not a measure of closure risk and not a prediction. Method adapted from Zemsky, Shaman and "
+        "callout": "Stress signals only: not a measure of closure risk and not a prediction. Method adapted from Zemsky, Shaman, and "
                    "Baldridge, The College Stress Test (Johns Hopkins University Press, 2020).",
     },
     {
         "slug": "trajectory",
-        "eyebrow": "If nothing changes",
+        "eyebrow": "Forward baselines",
         "title": "Trajectory: If Nothing Changes",
-        "tagline": "Where institutions in your position historically went, a constant-share enrollment baseline to 2041, and reserve "
-                   "runway at the current operating gap.",
+        "tagline": "Where institutions in your stress tier, CFI band, or quadrant stood one to five years later, closures and mergers "
+                   "included; a constant-share enrollment baseline to 2041; and reserve runway at the current operating gap.",
         "body": [
-            "Transition tables pooled from past years show where institutions in each stress tier, CFI band and Stress vs Strength "
-            "quadrant were 1, 3 and 5 years later (1 and 3 for the CFI and quadrant tables), including those that closed or merged. An enrollment baseline holds each source "
+            "Transition tables pooled from past years show where institutions in each stress tier, CFI band, and Stress vs Strength "
+            "quadrant were 1, 3, and 5 years later (1 and 3 for the CFI and quadrant tables), including those that closed or merged. An enrollment baseline holds each source "
             "state's share constant against WICHE's projections, beside the institution's own share trend. A runway page computes years "
             "until the primary reserve falls below 0.40 and the CFI below 3.0 if the operating gap persists. Baselines under stated "
             "assumptions and observed history, not predictions; no page ranks institutions on a forward-looking measure.",
         ],
         # detail page only: the About and limitations box from the dashboard's Start Here page
         "about": [
-            "Not a forecasting model. Every input comes from the other Nelson Institutional Analytics reports: stress tiers, quadrants and "
+            "Not a forecasting model. Every input comes from the other Nelson Institutional Analytics reports: stress tiers, quadrants, and "
             "retention from the Stress Test; the CFI and financial ratios from the IPEDS Data Feedback Report; source-state shares and "
             "WICHE projections from Market Outlook.",
             "Data years: stress tiers fall 2015 to 2024; financial ratios fiscal years 2017 to 2024 (CFI from 2018: return on net assets "
@@ -226,21 +226,21 @@ REPORTS = [
         ],
         "chips": ["Transitions 2015 to 2024", "Baseline to 2041", "Inputs from three other reports"],
         "url": "https://app.powerbi.com/view?r=eyJrIjoiZTBhNTg0MmYtY2I3Yy00NmZkLTkzMTQtMjQ2ZWY2NTM4NWJkIiwidCI6IjAwNjU0MWU1LTM4OTctNDcxZC1hZGNhLTg1Nzg4NzM5ODVjNyJ9",
-        "start": ("tr-start.jpg", "Start Here page: pick an institution; the header shows its stress tier, CFI and runway at the current gap, "
+        "start": ("tr-start.jpg", "Start Here page: pick an institution; the header shows its stress tier, CFI, and runway at the current gap, "
                   "and buttons open the three pages and the methodology."),
-        "shot": ("tr-transitions.jpg", "Where Institutions Went page for an example private university: stress-tier, CFI-band and quadrant "
+        "shot": ("tr-transitions.jpg", "Where Institutions Went page for an example private university: stress-tier, CFI-band, and quadrant "
                  "transition tables for its sector with its current row highlighted, its own path, and a plain-language reading of its row in each table."),
         "shot2": ("tr-runway.jpg", "Runway page: years until the primary reserve falls below 0.40 and the CFI below 3.0 at the current "
                   "operating gap, with actual primary reserve from fiscal 2017 and CFI from fiscal 2018, and the projection under the stated "
                   "assumptions."),
-        "pages": ["Where Institutions Went: transition tables for stress tier, CFI band and quadrant, and the institution's own path",
-                  "Enrollment Baseline: constant-share first-year baseline to 2041, share trend and a stylized headcount",
+        "pages": ["Where Institutions Went: transition tables for stress tier, CFI band, and quadrant, and the institution's own path",
+                  "Enrollment Baseline: constant-share first-year baseline to 2041, share trend, and a stylized headcount",
                   "Runway: years to a 0.40 primary reserve and a 3.0 CFI at the current gap, with what-if gaps",
                   "Methodology and sources"],
-        "sources": ["This site's Institutional Stress Test, IPEDS Data Feedback and Enrollment Market Outlook dashboards (every input)",
+        "sources": ["This site's Institutional Stress Test, IPEDS Data Feedback, and Enrollment Market Outlook dashboards (every input)",
                     "NCES IPEDS Complete Data Files, through those dashboards",
                     "WICHE, Knocking at the College Door, 11th edition (December 2024)",
-                    "Zemsky, Shaman and Baldridge (2020); KPMG/Prager Handbook, 7th edition; Tandberg, SHEEO (2018)",
+                    "Zemsky, Shaman, and Baldridge (2020); KPMG/Prager Handbook, 7th edition; Tandberg, SHEEO (2018)",
                     "U.S. Census Bureau population estimates, through Market Outlook (adult-learner view)"],
         "callout": "Baselines under stated assumptions and observed history, not predictions. Transition tables are observed frequencies "
                    "in past data, not probabilities for any institution.",
@@ -329,18 +329,18 @@ DIFFERENT = [
      "The peer choice is the analysis."),
     ('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5v-15z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5"/><path d="M8.5 7.5h7M8.5 11h5"/>',
      "Published methods.",
-     "The stress test follows Zemsky, Shaman and Baldridge; the financial ratios follow the KPMG/Prager Handbook with constants cited "
+     "The stress test follows Zemsky, Shaman, and Baldridge; the financial ratios follow the KPMG/Prager Handbook with constants cited "
      "by page and a validation against CIC's published medians. Nothing proprietary, nothing blended."),
     ('<path d="M3 3v18h18"/><path d="m6.5 15 4-5 3 3 5-6.5"/><path d="M6.5 18.5h4.5l3-2.5h4.5" stroke-dasharray="2 2.2"/>',
      "Leading and lagging, side by side.",
      "Market signals that move first and balance-sheet ratios that move later are shown together and never collapsed into one score."),
     ('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/>',
      "Gaps shown, not hidden.",
-     "When a program is suppressed, a cohort is too small or a balance sheet is reported at the system level, the dashboard says so "
+     "When a program is suppressed, a cohort is too small, or a balance sheet is reported at the system level, the dashboard says so "
      "rather than guessing."),
     ('<path d="M20.5 11A8.5 8.5 0 0 0 5.2 6.2L3.5 8"/><path d="M3.5 3.5V8H8"/><path d="M3.5 13a8.5 8.5 0 0 0 15.3 4.8l1.7-1.8"/><path d="M20.5 20.5V16H16"/>',
      "Refreshed with each release.",
-     "Rebuilt as NCES, the Department of Education, BLS and WICHE publish, with the data year beside every figure."),
+     "Rebuilt as NCES, the Department of Education, BLS, and WICHE publish, with the data year beside every figure."),
 ]
 
 
@@ -353,8 +353,8 @@ QUESTIONS = [
      "The Data Feedback Report's measures for every IPEDS institution, plus the financial-health ratios the printed report leaves out, against any "
      "peer group you build.", "IPEDS Data Feedback, peer comparison", "dfr"),
     ("Ever wondered which of your programs pass the new federal earnings test, and how your peers fare on the same programs?",
-     "Pass, fail or not tested for every program (4-digit CIP code and credential level) in the Department's 2026 Program Performance "
-     "Data, with earnings against the benchmark and median debt and enrollment trends.", "Program Earnings Accountability", "earnings"),
+     "Pass, fail, or not tested for every program (4-digit CIP code and credential level) in the Department's 2026 Program Performance "
+     "Data, with earnings against the benchmark, median debt, and enrollment trends.", "Program Earnings Accountability", "earnings"),
     ("Ever needed to know whether a program you're thinking of launching is growing anywhere, and whether anyone is hiring its "
      "graduates?",
      "Every program (4-digit CIP code and award level) at every institution since 2014-15, its growth against state and nation, its "
@@ -363,7 +363,7 @@ QUESTIONS = [
      "Your actual source states, weighted against WICHE's projections of high-school graduates to 2041, in one exposure figure "
      "against peers and the nation.", "Enrollment Market Outlook", "outlook"),
     ("Ever had the administrative bloat argument with nothing but anecdotes?",
-     "Ten years of instructional versus administrative headcount, FTE students per instructor and tenure-track share, plus this "
+     "Ten years of instructional versus administrative headcount, FTE students per instructor, and tenure-track share, plus this "
      "year's salaries by rank and a professor salary trend, against anyone you choose.", "Faculty and Staff Benchmarks", "faculty"),
     ("Ever wanted market stress and financial strength on the same chart, instead of in two separate consultant reports?",
      "A Zemsky-method stress score beside a KPMG/Prager-method CFI, never blended, with the method printed next to the result. "
@@ -434,7 +434,7 @@ def index():
       <li><span class="stat-num">5,800+</span><span class="stat-label">Institutions</span></li>
       <li><span class="stat-num">209,000</span><span class="stat-label">Programs in ED's earnings data</span></li>
       <li><span class="stat-num">2012 to 2041</span><span class="stat-label">History to projection</span></li>
-      <li><span class="stat-num">50</span><span class="stat-label">states, DC and the territories</span></li>
+      <li><span class="stat-num">50</span><span class="stat-label">states, DC, and the territories</span></li>
     </ul>
   </div>
 </section>
@@ -442,7 +442,7 @@ def index():
 <section id="questions" aria-labelledby="questions-title">
   <div class="wrap">
     <h2 id="questions-title">Questions you can finally answer without a project.</h2>
-    <p class="section-lead">Each dashboard starts from a question a president, provost, trustee or IR director has asked out loud.
+    <p class="section-lead">Each dashboard starts from a question a president, provost, trustee, or IR director has asked out loud.
     Each one ends in a chart you can put in front of a board.</p>
     <ol class="q-grid">{question_cards()}
     </ol>
@@ -480,9 +480,9 @@ def index():
 <section id="who">
   <div class="wrap">
     <h2>Who they're for</h2>
-    <p class="who-text">Presidents, provosts and trustees who want to see their institution next to the ones they measure themselves against.
+    <p class="who-text">Presidents, provosts, and trustees who want to see their institution next to the ones they measure themselves against.
     Institutional research offices that need a peer comparison today, not next quarter. Accreditation liaisons preparing a self-study.
-    Anyone, including students, journalists and policy staff, who wants to see how a college compares.</p>
+    Anyone, including students, journalists, and policy staff, who wants to see how a college compares.</p>
   </div>
 </section>
 
@@ -511,7 +511,7 @@ def index():
         for Microsoft Higher Education, on turning institutional data into evidence for accreditation, planning, and governance. Before
         Loma Linda he spent 25 years as medical director of a health education nonprofit, leading international health education
         initiatives. He holds a Doctor of Medicine and a Master of Science in Health Professions Education.</p>
-        <p>He also works with individual institutions on peer analysis, accreditation evidence and dashboard development.</p>
+        <p>He also works with individual institutions on peer analysis, accreditation evidence, and dashboard development.</p>
         <p>Nelson Institutional Analytics is an independent project. Across its seven dashboards there are 65 pages and about 19.2 million
         rows of public data. The dashboards are free to use and share. They are not affiliated with or endorsed by any university or
         government agency, and they describe patterns in public data rather than making predictions about any institution.</p>
