@@ -1,4 +1,4 @@
-"""Build the static site (index.html and reports/*.html) for nelsoninstitutional.com.
+"""Build the static site (index.html and reports/*.html) for nia.report.
 
 Edit the REPORTS list below (links, descriptions, screenshots) and run:  python build.py
 GitHub Pages serves the generated HTML directly; commit the output.
@@ -7,7 +7,7 @@ from html import escape
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-SITE = "https://nelsoninstitutional.com"
+SITE = "https://nia.report"
 EMAIL = "ken@nelsoninstitutional.com"
 YEAR = 2026
 DISCLAIMER = ("Independent tools developed by W. Kenneth Nelson, MD, MS. Not affiliated with, endorsed by, or a product of a "
